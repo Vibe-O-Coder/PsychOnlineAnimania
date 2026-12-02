@@ -1,0 +1,35 @@
+{
+  "image": "characters/phonecall/tadano-stand",
+  "animations": [
+    {
+      "anim": "firstDeath",
+      "name": "tadanodeath",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    }
+  ],
+  "scale": 1,
+  "position": [
+    0,
+    0
+  ],
+  "camera_position": [
+    0,
+    0
+  ],
+  "sing_duration": 8,
+  "healthicon": "animania-tadano",
+  "flip_x": true,
+  "no_antialiasing": false,
+  "healthbar_colors": [
+    125,
+    110,
+    199
+  ]
+}

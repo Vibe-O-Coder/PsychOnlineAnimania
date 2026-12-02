@@ -1,0 +1,125 @@
+{
+  "image": "characters/phonecall/komi-stand",
+  "animations": [
+    {
+      "anim": "idle",
+      "name": "idle",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT",
+      "name": "left",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        4,
+        -2
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN",
+      "name": "down",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        3,
+        -11
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP",
+      "name": "up",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        -5,
+        14
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT",
+      "name": "right",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        -2,
+        -4
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "gameOver",
+      "name": "komigameover",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        -1,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "gameOver-loop",
+      "name": "komigameover",
+      "indices": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        -1,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "endConv",
+      "name": "endkun",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        -1,
+        2
+      ],
+      "flip_x": false
+    }
+  ],
+  "scale": 1,
+  "position": [
+    -134.5,
+    -670
+  ],
+  "camera_position": [
+    0,
+    0
+  ],
+  "sing_duration": 8,
+  "healthicon": "animania-komi",
+  "flip_x": false,
+  "no_antialiasing": false,
+  "healthbar_colors": [
+    121,
+    79,
+    146
+  ]
+}

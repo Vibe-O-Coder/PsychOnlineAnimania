@@ -1,0 +1,10 @@
+texture = "ui/notes/animania-solo"
+noteSplashData.texture = "ui/notes/animania-solo-splash"
+noteSplashData.useRGBShader = false
+ignoreNote = true
+noAnimation = true
+noMissAnimation = true
+ratingDisabled = true
+hitHealth = 0
+missHealth = 0
+lowPriority = true

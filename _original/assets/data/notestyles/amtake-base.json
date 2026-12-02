@@ -1,0 +1,117 @@
+{
+	"version": "1.0.0",
+	"name": "Funkin': AMTake - Base",
+	"author": "KerSive (and PurSnake's fixes)",
+	"offsets": [0, 25],
+	"fallback": null,
+	"assets": {
+		"note": {
+			"assetPath": "ui/notes/amtake_base/notes",
+			"scale": 0.675,
+			"offsets": [-2, 0],
+			"data": {
+				"left": { "prefix": "purple" },
+				"down": { "prefix": "blue" },
+				"up": { "prefix": "green" },
+				"right": { "prefix": "red" }
+			}
+		},
+		"noteStrumline": {
+			"assetPath": "ui/notes/amtake_base/strums",
+			"scale": 0.675,
+			"offsets": [25, 0],
+			"data": {
+				"leftStatic": { "prefix": "LeftStatic" },
+				"leftPress": { "prefix": "left press" },
+				"leftConfirm": { "prefix": "left confirm" },
+				"leftConfirmHold": {
+					"prefix": "left confirm",
+					"frameIndices": [0, 1, 2, 3, 4, 5, 6, 7],
+					"looped": true
+				},
+				"downStatic": { "prefix": "DownStatic" },
+				"downPress": { "prefix": "down press" },
+				"downConfirm": { "prefix": "down confirm" },
+				"downConfirmHold": {
+					"prefix": "down confirm",
+					"frameIndices": [0, 1, 2, 3, 4, 5, 6, 7],
+					"looped": true
+				},
+				"upStatic": { "prefix": "UpStatic" },
+				"upPress": { "prefix": "up press" },
+				"upConfirm": { "prefix": "up confirm" },
+				"upConfirmHold": {
+					"prefix": "up confirm",
+					"frameIndices": [0, 1, 2, 3, 4, 5, 6, 7],
+					"looped": true
+				},
+				"rightStatic": { "prefix": "RightStatic" },
+				"rightPress": { "prefix": "right press" },
+				"rightConfirm": { "prefix": "right confirm" },
+				"rightConfirmHold": {
+					"prefix": "right confirm",
+					"frameIndices": [0, 1, 2, 3, 4, 5, 6, 7],
+					"looped": true
+				}
+			}
+		},
+		"holdNote": {
+			"assetPath": "ui/notes/amtake_base/note-holds",
+			"scale": 0.9,
+			"offsets": [-2, -25],
+			"data": {
+				"behindStrums": true
+			}
+		},
+		"noteSplash": {
+			"assetPath": "ui/notes/amtake_base/noteSplashes",
+			"scale": 0.9,
+			"offsets": [0, 0],
+			"data": {
+				"enabled": true,
+				"rotationVariance": 180,
+				"left1": { "prefix": "note splash purple 1" },
+				"left2": { "prefix": "note splash purple 2" },
+				"down1": { "prefix": "note splash blue 1" },
+				"down2": { "prefix": "note splash blue 2" },
+				"up1": { "prefix": "note splash green 1" },
+				"up2": { "prefix": "note splash green 2" },
+				"right1": { "prefix": "note splash red 1" },
+				"right2": { "prefix": "note splash red 2" }
+			}
+		},
+		"holdNoteCover": {
+			"assetPath": "ui/notes/amtake_base/strum-holds",
+			"scale": 0.7,
+			"offsets": [0, -60],
+
+			"data": {
+				"enabled": true,
+				"leftStart": { "prefix": "hold splash purple 1" },
+				"leftContinue": {
+					"prefix": "hold splash purple 1",
+					"looped": true
+				},
+				"leftEnd": { "prefix": "note splash purple end 1" },
+				"downStart": { "prefix": "hold splash blue 1" },
+				"downContinue": {
+					"prefix": "hold splash blue 1",
+					"looped": true
+				},
+				"downEnd": { "prefix": "note splash blue end 1" },
+				"upStart": { "prefix": "hold splash green 1" },
+				"upContinue": {
+					"prefix": "hold splash green 1",
+					"looped": true
+				},
+				"upEnd": { "prefix": "note splash green end 1" },
+				"rightStart": { "prefix": "hold splash red 1" },
+				"rightContinue": {
+					"prefix": "hold splash red 1",
+					"looped": true
+				},
+				"rightEnd": { "prefix": "note splash red end 1" }
+			}
+		}
+	}
+}

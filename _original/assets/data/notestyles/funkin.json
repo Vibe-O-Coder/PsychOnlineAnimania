@@ -1,0 +1,90 @@
+{
+	"version": "1.0.0",
+	"name": "Funkin'",
+	"author": "PhantomArcade",
+	"fallback": null,
+	"assets": {
+		"note": {
+			"assetPath": "embded:ui/notestyles/funkin/notes",
+			"scale": 0.7,
+			"data": {
+				"left": { "prefix": "noteLeft" },
+				"down": { "prefix": "noteDown" },
+				"up": { "prefix": "noteUp" },
+				"right": { "prefix": "noteRight" }
+			}
+		},
+		"noteStrumline": {
+			"assetPath": "embded:ui/notestyles/funkin/noteStrumline",
+			"scale": 0.7,
+			"offsets": [0, 0],
+			"data": {
+				"leftStatic": { "prefix": "staticLeft0" },
+				"leftPress": { "prefix": "pressLeft0" },
+				"leftConfirm": { "prefix": "confirmLeft0" },
+				"leftConfirmHold": {
+					"prefix": "confirmHoldLeft0",
+					"looped": true
+				},
+				"downStatic": { "prefix": "staticDown0" },
+				"downPress": { "prefix": "pressDown0" },
+				"downConfirm": { "prefix": "confirmDown0" },
+				"downConfirmHold": {
+					"prefix": "confirmHoldDown0",
+					"looped": true
+				},
+				"upStatic": { "prefix": "staticUp0" },
+				"upPress": { "prefix": "pressUp0" },
+				"upConfirm": { "prefix": "confirmUp0" },
+				"upConfirmHold": { "prefix": "confirmHoldUp0", "looped": true },
+				"rightStatic": { "prefix": "staticRight0" },
+				"rightPress": { "prefix": "pressRight0" },
+				"rightConfirm": { "prefix": "confirmRight0" },
+				"rightConfirmHold": {
+					"prefix": "confirmHoldRight0",
+					"looped": true
+				}
+			}
+		},
+		"holdNote": {
+			"assetPath": "embded:ui/notestyles/funkin/noteHolds",
+			"data": {}
+		},
+		"noteSplash": {
+			"assetPath": "embded:ui/notestyles/funkin/noteSplashes",
+			"scale": 0.8,
+			"offsets": [15, 0],
+			"data": {
+				"left1": { "prefix": "note impact 1 purple0" },
+				"left2": { "prefix": "note impact 2 purple0" },
+				"down1": { "prefix": "note impact 1 blue0" },
+				"down2": { "prefix": "note impact 2 blue0" },
+				"up1": { "prefix": "note impact 1 green0" },
+				"up2": { "prefix": "note impact 2 green0" },
+				"right1": { "prefix": "note impact 1 red0" },
+				"right2": { "prefix": "note impact 2 red0" }
+			}
+		},
+		"holdNoteCover": {
+			"assetPath": "embded:ui/notestyles/funkin/noteHoldCovers",
+			"offsets": [12, -50],
+			"data": {
+				"leftStart": { "prefix": "holdCoverStartPurple0" },
+				"leftContinue": {
+					"prefix": "holdCoverPurple0",
+					"looped": true
+				},
+				"leftEnd": { "prefix": "holdCoverEndPurple0" },
+				"downStart": { "prefix": "holdCoverStartBlue0" },
+				"downContinue": { "prefix": "holdCoverBlue0", "looped": true },
+				"downEnd": { "prefix": "holdCoverEndBlue0" },
+				"upStart": { "prefix": "holdCoverStartGreen0" },
+				"upContinue": { "prefix": "holdCoverGreen0", "looped": true },
+				"upEnd": { "prefix": "holdCoverEndGreen0" },
+				"rightStart": { "prefix": "holdCoverStartRed0" },
+				"rightContinue": { "prefix": "holdCoverRed0", "looped": true },
+				"rightEnd": { "prefix": "holdCoverEndRed0" }
+			}
+		}
+	}
+}

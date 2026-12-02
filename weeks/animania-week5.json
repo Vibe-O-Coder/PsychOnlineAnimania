@@ -1,0 +1,44 @@
+{
+  "songs": [
+    [
+      "Cocoa Animania",
+      "animania-parents",
+      [
+        210,
+        87,
+        167
+      ]
+    ],
+    [
+      "Eggnog Animania",
+      "animania-parents",
+      [
+        210,
+        87,
+        167
+      ]
+    ],
+    [
+      "Winter Horrorland Animania",
+      "animania-monster",
+      [
+        210,
+        87,
+        167
+      ]
+    ]
+  ],
+  "weekCharacters": [
+    "parents-christmas",
+    "bf",
+    "gf"
+  ],
+  "weekBackground": "christmas",
+  "storyName": "Red Snow",
+  "weekName": "Animania - Red Snow",
+  "weekBefore": "",
+  "startUnlocked": true,
+  "hideStoryMode": false,
+  "hideFreeplay": false,
+  "difficulties": "Easy, Normal, Hard"
+}

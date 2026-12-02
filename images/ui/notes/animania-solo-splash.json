@@ -1,0 +1,111 @@
+{
+  "animations": {
+    "purple0": {
+      "fps": [
+        24,
+        24
+      ],
+      "prefix": "note red splash 1",
+      "indices": [],
+      "noteData": 0,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "blue0": {
+      "fps": [
+        24,
+        24
+      ],
+      "prefix": "note yellow splash 1",
+      "indices": [],
+      "noteData": 1,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "green0": {
+      "fps": [
+        24,
+        24
+      ],
+      "prefix": "note yellow splash 1",
+      "indices": [],
+      "noteData": 2,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "red0": {
+      "fps": [
+        24,
+        24
+      ],
+      "prefix": "note red splash 1",
+      "indices": [],
+      "noteData": 3,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "purple1": {
+      "fps": [
+        24,
+        24
+      ],
+      "prefix": "note red splash 2",
+      "indices": [],
+      "noteData": 4,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "blue1": {
+      "fps": [
+        24,
+        24
+      ],
+      "prefix": "note yellow splash 2",
+      "indices": [],
+      "noteData": 5,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "green1": {
+      "fps": [
+        24,
+        24
+      ],
+      "prefix": "note yellow splash 2",
+      "indices": [],
+      "noteData": 6,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "red1": {
+      "fps": [
+        24,
+        24
+      ],
+      "prefix": "note red splash 2",
+      "indices": [],
+      "noteData": 7,
+      "offset": [
+        0,
+        0
+      ]
+    }
+  },
+  "allowPixel": false,
+  "allowRGB": false,
+  "scale": 1
+}

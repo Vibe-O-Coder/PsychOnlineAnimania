@@ -1,0 +1,44 @@
+{
+  "songs": [
+    [
+      "Bopeebo Animania",
+      "animania-dad",
+      [
+        175,
+        102,
+        206
+      ]
+    ],
+    [
+      "Fresh Animania",
+      "animania-dad",
+      [
+        175,
+        102,
+        206
+      ]
+    ],
+    [
+      "Dad Battle Animania",
+      "animania-dad",
+      [
+        175,
+        102,
+        206
+      ]
+    ]
+  ],
+  "weekCharacters": [
+    "dad",
+    "bf",
+    "gf"
+  ],
+  "weekBackground": "stage",
+  "storyName": "Daddy Dearest",
+  "weekName": "Animania - Daddy Dearest",
+  "weekBefore": "",
+  "startUnlocked": true,
+  "hideStoryMode": false,
+  "hideFreeplay": false,
+  "difficulties": "Easy, Normal, Hard"
+}

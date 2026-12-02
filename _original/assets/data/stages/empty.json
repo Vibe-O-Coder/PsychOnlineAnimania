@@ -1,0 +1,30 @@
+{
+	"cameraPoints": [
+		{ "name": "t1", "x": -500, "y": 500 },
+		{ "name": "t2", "x": 500, "y": 200 },
+		{ "name": "442", "x": -2500, "y": 200 }
+	],
+	"props": [],
+	"cameraZoom": 0.51,
+	"version": "1.0.0",
+	"characters": {
+		"bf": {
+			"zIndex": 25,
+			"position": [1100, 885],
+			"stageCamera": [1100, 525],
+			"cameraOffsets": [0, 0]
+		},
+		"dad": {
+			"zIndex": 30,
+			"position": [200, 900],
+			"stageCamera": [400, 425],
+			"cameraOffsets": [0, 0]
+		},
+		"gf": {
+			"zIndex": 20,
+			"position": [750, 787],
+			"cameraOffsets": [0, 0]
+		}
+	},
+	"name": "EMPTY STAGE"
+}

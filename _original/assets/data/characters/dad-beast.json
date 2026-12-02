@@ -1,0 +1,132 @@
+{
+	"renderType": "animateatlas",
+	"offsets": [50, 50],
+	"loopHold": false,
+	"startingAnimation": "idle",
+	"death": null,
+	"healthIcon": {
+		"iconDivisor": null,
+		"offsets": [-10, -20],
+		"id": "dad-amtake",
+		"flipX": false,
+		"isBopable": true,
+		"color": "#AF66CE",
+		"isPixel": false,
+		"scale": 1.1
+	},
+	"assetPath": "shared:characters/amtake/dad/BEAST_DEAREST",
+	"version": "1.0.0",
+	"danceEvery": 1,
+	"scale": 1,
+	"loopHoldFrame": 1,
+	"flipSingAnimations": false,
+	"cameraOffsets": [-670, -1575],
+	"flipX": false,
+	"name": "Daddy Dearest (BEAST)",
+	"singTime": 8,
+	"isPixel": false,
+	"atlasSettings": {
+		"applyStageMatrix": false,
+		"useRenderTexture": false,
+		"filterQuality": 1,
+		"cacheOnLoad": true,
+		"uniqueInCache": true,
+		"swfMode": false
+	},
+	"pixelIcon": {
+		"id": "daddy",
+		"flipX": false,
+		"originOffsets": [0, 0]
+	},
+	"animations": [
+		{
+			"prefix": "idle",
+			"name": "idle",
+			"looped": true
+		},
+		{
+			"prefix": "idle loop",
+			"name": "idle-hold",
+			"looped": true
+		},
+		{
+			"prefix": "left",
+			"name": "singLEFT"
+		},
+		{
+			"prefix": "left loop",
+			"name": "singLEFT-hold",
+			"looped": true
+		},
+		{
+			"prefix": "down",
+			"name": "singDOWN"
+		},
+		{
+			"prefix": "down loop",
+			"name": "singDOWN-hold",
+			"looped": true
+		},
+		{
+			"prefix": "up",
+			"name": "singUP"
+		},
+		{
+			"prefix": "up loop",
+			"name": "singUP-hold",
+			"looped": true
+		},
+		{
+			"prefix": "right",
+			"name": "singRIGHT"
+		},
+		{
+			"prefix": "right loop",
+			"name": "singRIGHT-hold",
+			"looped": true
+		},
+
+		{
+			"prefix": "alt idle",
+			"name": "idle-alt"
+		},
+
+		{
+			"prefix": "alt left",
+			"name": "singLEFT-alt"
+		},
+		{
+			"prefix": "alt left loop",
+			"name": "singLEFT-alt-hold",
+			"looped": true
+		},
+		{
+			"prefix": "alt down",
+			"name": "singDOWN-alt"
+		},
+		{
+			"prefix": "alt up",
+			"name": "singUP-alt"
+		},
+		{
+			"prefix": "alt up loop",
+			"name": "singUP-alt-hold",
+			"looped": true
+		},
+
+		{
+			"prefix": "alt right",
+			"name": "singRIGHT-alt"
+		},
+		{
+			"prefix": "alt right loop",
+			"name": "singRIGHT-alt-hold",
+			"looped": true
+		},
+
+		{
+			"prefix": "lightShock",
+			"name": "lights off"
+		}
+	]
+}

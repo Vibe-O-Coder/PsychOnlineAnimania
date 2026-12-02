@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="menu_backspace_button.png">
+	<!-- Created with Adobe Animate version 24.0.0.305 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="backspace PRESSED0000" x="2" y="2" width="286" height="156" frameX="-14" frameY="-6" frameWidth="312" frameHeight="170"/>
+	<SubTexture name="backspace PRESSED0001" x="2" y="2" width="286" height="156" frameX="-14" frameY="-6" frameWidth="312" frameHeight="170"/>
+	<SubTexture name="backspace PRESSED0002" x="290" y="2" width="312" height="170"/>
+	<SubTexture name="backspace PRESSED0003" x="290" y="2" width="312" height="170"/>
+	<SubTexture name="backspace PRESSED0004" x="2" y="174" width="310" height="168" frameX="-1" frameY="-1" frameWidth="312" frameHeight="170"/>
+	<SubTexture name="backspace PRESSED0005" x="2" y="174" width="310" height="168" frameX="-1" frameY="-1" frameWidth="312" frameHeight="170"/>
+	<SubTexture name="backspace PRESSED0006" x="2" y="174" width="310" height="168" frameX="-1" frameY="-1" frameWidth="312" frameHeight="170"/>
+	<SubTexture name="backspace PRESSED0007" x="2" y="174" width="310" height="168" frameX="-1" frameY="-1" frameWidth="312" frameHeight="170"/>
+	<SubTexture name="backspace PRESSED0008" x="2" y="174" width="310" height="168" frameX="-1" frameY="-1" frameWidth="312" frameHeight="170"/>
+	<SubTexture name="backspace PRESSED0009" x="2" y="174" width="310" height="168" frameX="-1" frameY="-1" frameWidth="312" frameHeight="170"/>
+	<SubTexture name="backspace PRESSED0010" x="2" y="174" width="310" height="168" frameX="-1" frameY="-1" frameWidth="312" frameHeight="170"/>
+	<SubTexture name="backspace PRESSED0011" x="2" y="174" width="310" height="168" frameX="-1" frameY="-1" frameWidth="312" frameHeight="170"/>
+	<SubTexture name="backspace PRESSED0012" x="2" y="174" width="310" height="168" frameX="-1" frameY="-1" frameWidth="312" frameHeight="170"/>
+	<SubTexture name="backspace PRESSED0013" x="2" y="174" width="310" height="168" frameX="-1" frameY="-1" frameWidth="312" frameHeight="170"/>
+	<SubTexture name="backspace PRESSED0014" x="2" y="174" width="310" height="168" frameX="-1" frameY="-1" frameWidth="312" frameHeight="170"/>
+	<SubTexture name="backspace STATIC0000" x="314" y="174" width="280" height="106"/>
+</TextureAtlas>

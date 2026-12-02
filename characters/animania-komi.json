@@ -1,0 +1,107 @@
+{
+  "image": "characters/phonecall/komi",
+  "animations": [
+    {
+      "anim": "idle",
+      "name": "idle",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT",
+      "name": "left",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        5,
+        2
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN",
+      "name": "down",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        -4,
+        -5
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP",
+      "name": "up",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        -3,
+        10
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT",
+      "name": "right",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        -8,
+        -2
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "breath",
+      "name": "breath",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        -6,
+        -4
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "reaction",
+      "name": "reaction",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        -3,
+        17
+      ],
+      "flip_x": false
+    }
+  ],
+  "scale": 1,
+  "position": [
+    -353.5,
+    -826
+  ],
+  "camera_position": [
+    0,
+    0
+  ],
+  "sing_duration": 8,
+  "healthicon": "animania-komi",
+  "flip_x": false,
+  "no_antialiasing": false,
+  "healthbar_colors": [
+    121,
+    79,
+    146
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "songs": [
+    [
+      "Phone Call Animania",
+      "animania-komi",
+      [
+        121,
+        79,
+        146
+      ]
+    ]
+  ],
+  "weekCharacters": [
+    "",
+    "",
+    ""
+  ],
+  "weekBackground": "",
+  "storyName": "Phone Call",
+  "weekName": "Animania - Phone Call",
+  "weekBefore": "",
+  "startUnlocked": true,
+  "hideStoryMode": true,
+  "hideFreeplay": false,
+  "difficulties": "Normal"
+}

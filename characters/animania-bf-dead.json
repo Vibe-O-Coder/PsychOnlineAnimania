@@ -1,0 +1,59 @@
+{
+  "image": "characters/amtake/bf/bf-classic-dead",
+  "animations": [
+    {
+      "anim": "firstDeath",
+      "name": "death start",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "deathLoop",
+      "name": "death loop",
+      "indices": [],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "deathConfirm",
+      "name": "death enter",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    }
+  ],
+  "scale": 1,
+  "position": [
+    0,
+    0
+  ],
+  "camera_position": [
+    0,
+    0
+  ],
+  "sing_duration": 4,
+  "healthicon": "animania-bf",
+  "flip_x": true,
+  "no_antialiasing": false,
+  "healthbar_colors": [
+    49,
+    176,
+    209
+  ]
+}

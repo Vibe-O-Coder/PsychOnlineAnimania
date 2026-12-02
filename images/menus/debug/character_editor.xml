@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="character_editor.png">
+	<!-- Created with Adobe Animate version 24.0.0.305 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="character editor basic0000" x="1" y="541" width="886" height="135"/>
+	<SubTexture name="character editor basic0001" x="1" y="541" width="886" height="135"/>
+	<SubTexture name="character editor basic0002" x="1" y="541" width="886" height="135"/>
+	<SubTexture name="character editor basic0003" x="1" y="677" width="886" height="135"/>
+	<SubTexture name="character editor basic0004" x="1" y="677" width="886" height="135"/>
+	<SubTexture name="character editor basic0005" x="1" y="677" width="886" height="135"/>
+	<SubTexture name="character editor basic0006" x="1" y="813" width="886" height="135"/>
+	<SubTexture name="character editor basic0007" x="1" y="813" width="886" height="135"/>
+	<SubTexture name="character editor basic0008" x="1" y="813" width="886" height="135"/>
+	<SubTexture name="character editor white0000" x="1" y="183" width="1008" height="179" frameX="0" frameY="-1" frameWidth="1008" frameHeight="181" rotated="false"/>
+	<SubTexture name="character editor white0001" x="1" y="1" width="1003" height="181" frameX="-4" frameY="0" frameWidth="1008" frameHeight="181" rotated="false"/>
+	<SubTexture name="character editor white0002" x="1" y="363" width="1006" height="177" frameX="-1" frameY="-1" frameWidth="1008" frameHeight="181" rotated="false"/>
+</TextureAtlas>

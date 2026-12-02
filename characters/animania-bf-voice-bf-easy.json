@@ -1,0 +1,696 @@
+{
+  "image": "characters/animania-compat/bf-classic-sparrow",
+  "animations": [
+    {
+      "anim": "idle",
+      "name": "anim000_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT",
+      "name": "anim001_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN",
+      "name": "anim002_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP",
+      "name": "anim003_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT",
+      "name": "anim004_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "hey",
+      "name": "anim005_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "cheer",
+      "name": "anim006_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFTmiss",
+      "name": "anim007_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWNmiss",
+      "name": "anim008_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUPmiss",
+      "name": "anim009_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHTmiss",
+      "name": "anim010_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT-alt",
+      "name": "anim011_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN-alt",
+      "name": "anim012_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP-alt",
+      "name": "anim013_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT-alt",
+      "name": "anim014_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFTmiss-alt",
+      "name": "anim015_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWNmiss-alt",
+      "name": "anim016_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUPmiss-alt",
+      "name": "anim017_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHTmiss-alt",
+      "name": "anim018_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT-fresh",
+      "name": "anim019_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN-fresh",
+      "name": "anim020_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP-fresh",
+      "name": "anim021_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT-fresh",
+      "name": "anim022_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFTmiss-fresh",
+      "name": "anim023_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWNmiss-fresh",
+      "name": "anim024_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUPmiss-fresh",
+      "name": "anim025_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHTmiss-fresh",
+      "name": "anim026_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT-beatbox",
+      "name": "anim027_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN-beatbox",
+      "name": "anim028_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP-beatbox",
+      "name": "anim029_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT-beatbox",
+      "name": "anim030_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT-blush",
+      "name": "anim031_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN-blush",
+      "name": "anim032_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP-blush",
+      "name": "anim033_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT-blush",
+      "name": "anim034_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "cheer-alt",
+      "name": "anim035_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "erect up",
+      "name": "anim036_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "scared",
+      "name": "anim037_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "bope",
+      "name": "anim038_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "idle-angry",
+      "name": "anim039_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT-angry",
+      "name": "anim040_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN-angry",
+      "name": "anim041_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP-angry",
+      "name": "anim042_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT-angry",
+      "name": "anim043_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT-alt-angry",
+      "name": "anim044_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN-alt-angry",
+      "name": "anim045_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP-alt-angry",
+      "name": "anim046_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT-alt-angry",
+      "name": "anim047_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFTmiss-angry",
+      "name": "anim007_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWNmiss-angry",
+      "name": "anim008_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUPmiss-angry",
+      "name": "anim009_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHTmiss-angry",
+      "name": "anim010_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFTmiss-alt-angry",
+      "name": "anim015_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWNmiss-alt-angry",
+      "name": "anim016_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUPmiss-alt-angry",
+      "name": "anim017_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHTmiss-alt-angry",
+      "name": "anim018_",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    }
+  ],
+  "scale": 1.5151515151515151,
+  "position": [
+    -224.883,
+    -597.74
+  ],
+  "camera_position": [
+    0,
+    0
+  ],
+  "sing_duration": 4,
+  "healthicon": "animania-bf",
+  "flip_x": true,
+  "no_antialiasing": false,
+  "healthbar_colors": [
+    49,
+    176,
+    209
+  ],
+  "vocals_file": "bf-easy"
+}

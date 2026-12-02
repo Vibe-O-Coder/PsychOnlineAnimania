@@ -1,0 +1,1575 @@
+{
+  "image": "characters/amtake/parents/parents-amtake",
+  "animations": [
+    {
+      "anim": "danceLeft",
+      "name": "RENDER/spritemap",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "danceLeft-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "danceRight",
+      "name": "RENDER/spritemap",
+      "indices": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "danceRight-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "laugh",
+      "name": "RENDER/spritemap",
+      "indices": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "drop50",
+      "name": "RENDER/spritemap",
+      "indices": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "eggL",
+      "name": "RENDER/spritemap",
+      "indices": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "drop100",
+      "name": "RENDER/spritemap",
+      "indices": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        29,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        29,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        29
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "drop50-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        34,
+        35,
+        36,
+        37
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "kiss",
+      "name": "RENDER/spritemap",
+      "indices": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT-both",
+      "name": "RENDER/spritemap",
+      "indices": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT-both-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        61,
+        62,
+        63,
+        64
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN-both",
+      "name": "RENDER/spritemap",
+      "indices": [
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN-both-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        73,
+        74,
+        75,
+        76
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP-both",
+      "name": "RENDER/spritemap",
+      "indices": [
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP-both-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        85,
+        86,
+        87,
+        88
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT-both",
+      "name": "RENDER/spritemap",
+      "indices": [
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT-both-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        97,
+        98,
+        99,
+        100
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHTmiss",
+      "name": "RENDER/spritemap",
+      "indices": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT",
+      "name": "RENDER/spritemap",
+      "indices": [
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        124,
+        125,
+        126,
+        127
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN",
+      "name": "RENDER/spritemap",
+      "indices": [
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        136,
+        137,
+        138,
+        139
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP",
+      "name": "RENDER/spritemap",
+      "indices": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        148,
+        149,
+        150,
+        151
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT",
+      "name": "RENDER/spritemap",
+      "indices": [
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        160,
+        161,
+        162,
+        163
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT-alt",
+      "name": "RENDER/spritemap",
+      "indices": [
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT-alt-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        172,
+        173,
+        174,
+        175
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN-alt",
+      "name": "RENDER/spritemap",
+      "indices": [
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN-alt-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        184,
+        185,
+        186,
+        187
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP-alt",
+      "name": "RENDER/spritemap",
+      "indices": [
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP-alt-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        196,
+        197,
+        198,
+        199
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT-alt",
+      "name": "RENDER/spritemap",
+      "indices": [
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT-alt-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        208,
+        209,
+        210,
+        211
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "idle-angry",
+      "name": "RENDER/spritemap",
+      "indices": [
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "idle-angry-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        220,
+        221,
+        222,
+        223
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "bruh",
+      "name": "RENDER/spritemap",
+      "indices": [
+        224,
+        225,
+        226,
+        227,
+        228,
+        229
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "bruh-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        226,
+        227,
+        228,
+        229
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT-both-angry",
+      "name": "RENDER/spritemap",
+      "indices": [
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT-both-angry-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        238,
+        239,
+        240,
+        241
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN-both-angry",
+      "name": "RENDER/spritemap",
+      "indices": [
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN-both-angry-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        250,
+        251,
+        252,
+        253
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP-both-angry",
+      "name": "RENDER/spritemap",
+      "indices": [
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP-both-angry-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        262,
+        263,
+        264,
+        265
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT-both-angry",
+      "name": "RENDER/spritemap",
+      "indices": [
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT-both-angry-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        274,
+        275,
+        276,
+        277
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT-angry",
+      "name": "RENDER/spritemap",
+      "indices": [
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT-angry-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        286,
+        287,
+        288,
+        289
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN-angry",
+      "name": "RENDER/spritemap",
+      "indices": [
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN-angry-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        298,
+        299,
+        300,
+        301
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP-angry",
+      "name": "RENDER/spritemap",
+      "indices": [
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP-angry-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        310,
+        311,
+        312,
+        313
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT-angry",
+      "name": "RENDER/spritemap",
+      "indices": [
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT-angry-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        322,
+        323,
+        324,
+        325
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT-alt-angry",
+      "name": "RENDER/spritemap",
+      "indices": [
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT-alt-angry-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        334,
+        335,
+        336,
+        337
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN-alt-angry",
+      "name": "RENDER/spritemap",
+      "indices": [
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN-alt-angry-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        346,
+        347,
+        348,
+        349
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP-alt-angry",
+      "name": "RENDER/spritemap",
+      "indices": [
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP-alt-angry-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        358,
+        359,
+        360,
+        361
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT-alt-angry",
+      "name": "RENDER/spritemap",
+      "indices": [
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT-alt-angry-loop",
+      "name": "RENDER/spritemap",
+      "indices": [
+        370,
+        371,
+        372,
+        373
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "cocoaSolo",
+      "name": "RENDER/spritemap",
+      "indices": [
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "cocoaSoloLookLeft",
+      "name": "RENDER/spritemap",
+      "indices": [
+        384,
+        385,
+        386,
+        387
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "cocoaSoloLeft",
+      "name": "RENDER/spritemap",
+      "indices": [
+        388,
+        389,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        396,
+        397,
+        398,
+        399,
+        400,
+        401,
+        402,
+        403,
+        404,
+        405,
+        406,
+        407,
+        408,
+        409,
+        410,
+        411,
+        412,
+        413,
+        414,
+        415,
+        416,
+        417,
+        418
+      ],
+      "fps": 24,
+      "loop": true,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "cocoaSoloLookRight",
+      "name": "RENDER/spritemap",
+      "indices": [
+        419,
+        420,
+        421,
+        422
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "endCutscene",
+      "name": "RENDER/spritemap",
+      "indices": [
+        423,
+        424,
+        425,
+        426,
+        427,
+        428,
+        429,
+        430,
+        431,
+        432,
+        433,
+        434,
+        435,
+        436,
+        437,
+        438,
+        439,
+        440,
+        441,
+        442,
+        443,
+        444,
+        445,
+        446,
+        447,
+        448,
+        449,
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458,
+        459,
+        460,
+        461,
+        462,
+        463,
+        464,
+        465,
+        466,
+        467,
+        468,
+        469,
+        470,
+        471,
+        472,
+        473,
+        474,
+        475,
+        476,
+        477,
+        478,
+        479,
+        480,
+        481,
+        482,
+        483,
+        484,
+        485,
+        486,
+        487,
+        488,
+        489,
+        490,
+        491,
+        492,
+        493,
+        494,
+        495,
+        496,
+        497,
+        498,
+        499,
+        500,
+        501,
+        502,
+        503,
+        504,
+        505,
+        506,
+        507,
+        508,
+        509,
+        510,
+        511,
+        512
+      ],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    }
+  ],
+  "scale": 1,
+  "position": [
+    -442.281,
+    -872.499
+  ],
+  "camera_position": [
+    0,
+    0
+  ],
+  "sing_duration": 5,
+  "healthicon": "animania-parents",
+  "flip_x": false,
+  "no_antialiasing": false,
+  "healthbar_colors": [
+    210,
+    87,
+    167
+  ]
+}

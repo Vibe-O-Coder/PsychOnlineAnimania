@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="week_editor.png">
+	<!-- Created with Adobe Animate version 24.0.0.305 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="week editor basic0000" x="2" y="2" width="644" height="134"/>
+	<SubTexture name="week editor basic0001" x="2" y="2" width="644" height="134"/>
+	<SubTexture name="week editor basic0002" x="2" y="2" width="644" height="134"/>
+	<SubTexture name="week editor basic0003" x="2" y="138" width="644" height="134"/>
+	<SubTexture name="week editor basic0004" x="2" y="138" width="644" height="134"/>
+	<SubTexture name="week editor basic0005" x="2" y="138" width="644" height="134"/>
+	<SubTexture name="week editor basic0006" x="2" y="274" width="644" height="134"/>
+	<SubTexture name="week editor basic0007" x="2" y="274" width="644" height="134"/>
+	<SubTexture name="week editor basic0008" x="2" y="274" width="644" height="134"/>
+	<SubTexture name="week editor white0000" x="2" y="410" width="686" height="174" frameX="-4" frameY="-2" frameWidth="690" frameHeight="176"/>
+	<SubTexture name="week editor white0001" x="2" y="586" width="690" height="173" frameX="0" frameY="0" frameWidth="690" frameHeight="176"/>
+	<SubTexture name="week editor white0002" x="2" y="761" width="687" height="174" frameX="-3" frameY="0" frameWidth="690" frameHeight="176"/>
+</TextureAtlas>

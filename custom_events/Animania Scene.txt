@@ -1,0 +1,17 @@
+Camera, sound and countdown events converted from Animania.
+Value 1 selects the command. Value 2 contains the arguments after the command, separated by |.
+focus|target (0 = player, 1 = opponent, 2 = girlfriend, 3 = coordinates)|x offset|y offset|seconds|ease
+zoom|zoom|stage or direct|seconds|ease
+bop|beat interval|intensity
+bars|top height|bottom height|top seconds|bottom seconds|top ease|bottom ease
+angle|angle|seconds|ease
+sound|sound path|volume
+countdown|3, 2, 1 or go
+solo|banner and sound suffix
+strum speed|side|speed multiplier|seconds|ease
+chroma|strength|seconds|ease
+dodge|preparation beats|camera flag
+attack|preparation beats
+dadbattle video
+phone stand
+auto note|note timestamp|lane|animation|hold seconds|receptor mode

@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="debug_options.png">
+	<!-- Created with Adobe Animate version 24.0.0.305 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="debug options basic0000" x="2" y="2" width="723" height="144"/>
+	<SubTexture name="debug options basic0001" x="2" y="2" width="723" height="144"/>
+	<SubTexture name="debug options basic0002" x="2" y="2" width="723" height="144"/>
+	<SubTexture name="debug options basic0003" x="2" y="148" width="723" height="144"/>
+	<SubTexture name="debug options basic0004" x="2" y="148" width="723" height="144"/>
+	<SubTexture name="debug options basic0005" x="2" y="148" width="723" height="144"/>
+	<SubTexture name="debug options basic0006" x="2" y="294" width="723" height="144"/>
+	<SubTexture name="debug options basic0007" x="2" y="294" width="723" height="144"/>
+	<SubTexture name="debug options basic0008" x="2" y="294" width="723" height="144"/>
+	<SubTexture name="debug options white0000" x="2" y="440" width="815" height="209" frameX="-1" frameY="-4" frameWidth="820" frameHeight="214"/>
+	<SubTexture name="debug options white0001" x="2" y="651" width="814" height="209" frameX="-1" frameY="-1" frameWidth="820" frameHeight="214"/>
+	<SubTexture name="debug options white0002" x="2" y="862" width="820" height="214"/>
+</TextureAtlas>

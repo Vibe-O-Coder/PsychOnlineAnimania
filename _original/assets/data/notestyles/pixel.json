@@ -1,0 +1,69 @@
+{
+	"version": "1.0.0",
+	"name": "Pixel",
+	"author": "Moawling",
+	"fallback": "funkin",
+	"assets": {
+		"note": {
+			"assetPath": "ui/notestyles/pixel/arrows-pixels",
+			"scale": 6.0,
+			"isPixel": true,
+			"data": {
+				"left": { "prefix": "noteLeft" },
+				"down": { "prefix": "noteDown" },
+				"up": { "prefix": "noteUp" },
+				"right": { "prefix": "noteRight" }
+			}
+		},
+		"noteStrumline": {
+			"assetPath": "ui/notestyles/pixel/arrows-pixels",
+			"scale": 6.0,
+			"offsets": [28, 32],
+			"isPixel": true,
+			"data": {
+				"leftStatic": { "prefix": "staticLeft0" },
+				"leftPress": { "prefix": "pressedLeft0" },
+				"leftConfirm": { "prefix": "confirmLeft0" },
+				"leftConfirmHold": { "prefix": "confirmLeft0" },
+				"downStatic": { "prefix": "staticDown0" },
+				"downPress": { "prefix": "pressedDown0" },
+				"downConfirm": { "prefix": "confirmDown0" },
+				"downConfirmHold": { "prefix": "confirmDown0" },
+				"upStatic": { "prefix": "staticUp0" },
+				"upPress": { "prefix": "pressedUp0" },
+				"upConfirm": { "prefix": "confirmUp0" },
+				"upConfirmHold": { "prefix": "confirmUp0" },
+				"rightStatic": { "prefix": "staticRight0" },
+				"rightPress": { "prefix": "pressedRight0" },
+				"rightConfirm": { "prefix": "confirmRight0" },
+				"rightConfirmHold": { "prefix": "confirmRight0" }
+			}
+		},
+		"holdNote": {
+			"assetPath": "ui/notestyles/pixel/arrowEndsNew",
+			"scale": 8.0,
+			"isPixel": true,
+			"data": {
+				"behindStrums": true
+			}
+		},
+		"noteSplash": {
+			"assetPath": "ui/notestyles/pixel/splashes-pixel",
+			"scale": 6.0,
+			"isPixel": true,
+			"offsets": [0, 0], 
+			"data": {
+				"enabled": true
+			}
+		},
+		"holdNoteCover": {
+			"assetPath": "ui/notestyles/pixel/splashesHOLDS-pixel",
+			"offsets": [0, 50],
+			"scale": 6.0,
+			"isPixel": true,
+			"data": {
+				"enabled": true
+			}
+		}
+	}
+}

@@ -1,0 +1,143 @@
+{
+  "image": "characters/phonecall/tadano-stand",
+  "animations": [
+    {
+      "anim": "idle",
+      "name": "idle",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        0,
+        0
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFT",
+      "name": "left",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        49,
+        -4
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWN",
+      "name": "down",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        10,
+        -18
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUP",
+      "name": "up",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        12,
+        15
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHT",
+      "name": "right",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        -10,
+        -1
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singLEFTmiss",
+      "name": "missleft",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        49,
+        -4
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singDOWNmiss",
+      "name": "missdown",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        10,
+        -18
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singUPmiss",
+      "name": "missup",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        12,
+        15
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "singRIGHTmiss",
+      "name": "missright",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        -10,
+        -1
+      ],
+      "flip_x": false
+    },
+    {
+      "anim": "endAnimation",
+      "name": "end",
+      "indices": [],
+      "fps": 24,
+      "loop": false,
+      "offsets": [
+        3,
+        2
+      ],
+      "flip_x": false
+    }
+  ],
+  "scale": 1,
+  "position": [
+    -145,
+    -667
+  ],
+  "camera_position": [
+    0,
+    0
+  ],
+  "sing_duration": 8,
+  "healthicon": "animania-tadano",
+  "flip_x": true,
+  "no_antialiasing": false,
+  "healthbar_colors": [
+    125,
+    110,
+    199
+  ]
+}

@@ -1,0 +1,4 @@
+ignoreNote = true
+noAnimation = true
+ratingDisabled = true
+lowPriority = true
