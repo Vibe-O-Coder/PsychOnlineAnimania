@@ -15,7 +15,7 @@ local scenery = {
     {tag = "animaniaProp13", image = "stages/serviceEnterance/bg_cars_assets", x = 0, y = 250, sx = 1, sy = 1, scrollX = 0.9, scrollY = 1, kind = "sparrow", low = true, anims = {{id = "car1", prefix = "car1", indices = "", fps = 24, looped = false, dx = 0, dy = 0}, {id = "car2", prefix = "car2", indices = "", fps = 24, looped = false, dx = 0, dy = 0}, {id = "car3", prefix = "car3", indices = "", fps = 24, looped = false, dx = 0, dy = 0}, {id = "car4", prefix = "car4", indices = "", fps = 24, looped = false, dx = 0, dy = 0}}, start = "car1", alpha = 0.5, angle = nil, antialias = nil, color = nil, blend = nil, dance = nil},
 }
 local layerOrder = {"gfGroup", "animaniaProp0", "animaniaProp1", "animaniaProp2", "animaniaProp13", "animaniaProp3", "animaniaProp12", "animaniaProp4", "animaniaProp6", "boyfriendGroup", "animaniaProp8", "dadGroup", "animaniaProp7", "animaniaProp9", "animaniaProp10", "animaniaRedOverlay", "animaniaHolyGlow"}
-local cameraPoints = { [0] = {650, 375}, [1] = {350, 350}, [2] = {2570, 572.613} }
+local cameraPoints = { [0] = {650, 375}, [1] = {350, 350}, [2] = {2570, 572.613}, newgrounds = {700, -750} }
 local stageZoom = 0.46
 local isPhone = false
 
@@ -110,7 +110,7 @@ function onEvent(name, command, values)
     for value in string.gmatch(values .. '|', '(.-)|') do args[#args + 1] = value end
 
     if command == 'focus' then
-        local target = cameraPoints[tonumber(args[1])] or {0, 0}
+        local target = cameraPoints[tonumber(args[1]) or args[1]] or {0, 0}
         local x = target[1] + (tonumber(args[2]) or 0)
         local y = target[2] + (tonumber(args[3]) or 0)
         local time = tonumber(args[4]) or 0
@@ -130,7 +130,13 @@ function onEvent(name, command, values)
         tweenValue('animaniaTop', 'animaniaBarTop', 'y', top - screenHeight, tonumber(args[3]) or 0, args[5], doTweenY)
         tweenValue('animaniaBottom', 'animaniaBarBottom', 'y', screenHeight - bottom, tonumber(args[4]) or 0, args[6], doTweenY)
     elseif command == 'angle' then
-        tweenValue('animaniaAngle', 'camGame', 'angle', tonumber(args[1]) or 0, tonumber(args[2]) or 0, args[3], doTweenAngle)
+        if not getProperty('inCutscene') then
+            local angle = math.max(-2, math.min(2, tonumber(args[1]) or 0))
+            tweenValue('animaniaAngle', 'camGame', 'angle', angle, tonumber(args[2]) or 0, args[3], doTweenAngle)
+        end
+    elseif command == 'dadbattle video' then
+        cancelTween('animaniaAngle')
+        setProperty('camGame.angle', 0)
     elseif command == 'sound' then
         playSound(args[1], tonumber(args[2]) or 1)
     elseif command == 'countdown' then

@@ -1,11 +1,17 @@
 import backend.Difficulty;
 import flixel.FlxCamera;
 import flixel.sound.FlxSound;
+import online.GameClient;
 import substates.PauseSubState;
 
 var track = "";
 var selectedSkin = null;
+var dadPreparedVideo = null;
 var dadVideo = null;
+var dadVideoStarted = false;
+var dadVideoFinished = false;
+var dadHudAlpha = 1.0;
+var dadCameraVisible = true;
 var dadClockHeld = false;
 var dadHeldPosition = 0.0;
 var dadResumeBefore = 0.0;
@@ -15,7 +21,7 @@ var dadArrowKickY = 0.0;
 var dadRain = null;
 var dadRainTime = 0.0;
 var dadGlow = null;
-var dadGlowZoom = 0.0;
+var sceneLayerZoom = 0.0;
 var dadAmbience = [];
 var beastIcon = null;
 var beastPose = "basic";
@@ -40,6 +46,12 @@ var sideSpeed = [1.0, 1.0];
 var speedTween = [null, null];
 var customSpeed = false;
 var freshSfx = null;
+var freshBlackout = null;
+var freshDadLayer = -1;
+var freshSign = null;
+var freshPanel = null;
+var freshPanelFrame = 0;
+var christmasParents = false;
 var duelHint = null;
 var duelCross = null;
 var duelDots = [];
@@ -67,17 +79,55 @@ function playStageAnimation(character, animation) {
     character.specialAnim = true;
 }
 
-function setupAtmosphere(shaderName) {
+function fitSceneLayer(sprite) {
+    var camera = game.camGame;
+    var zoom = Math.max(camera.zoom, 0.01);
+    sprite.scale.set(camera.width * 1.12 / (zoom * sprite.frameWidth),
+        camera.height * 1.12 / (zoom * sprite.frameHeight));
+    sprite.updateHitbox();
+    sprite.setPosition((camera.width - sprite.width) / 2, (camera.height - sprite.height) / 2);
+}
+
+function makeSceneLayer(color, ?before) {
+    var sprite = new FlxSprite().makeGraphic(1, 1, color);
+    sprite.scrollFactor.set();
+    sprite.cameras = [game.camGame];
+    fitSceneLayer(sprite);
+    game.insert(game.members.indexOf(before == null ? game.noteGroup : before), sprite);
+    return sprite;
+}
+
+function setupAtmosphere(shaderName, ?before) {
     if (!game.initLuaShader(shaderName)) return;
     atmosphere = game.createRuntimeShader(shaderName);
-    atmosphereSprite = new FlxSprite(0, 0).makeGraphic(1, 1, 0xFFDEADB9);
-    atmosphereSprite.scale.set(FlxG.width, FlxG.height);
-    atmosphereSprite.updateHitbox();
-    atmosphereSprite.scrollFactor.set();
-    atmosphereSprite.cameras = [game.camGame];
+    atmosphereSprite = makeSceneLayer(0xFFDEADB9, before);
     atmosphereSprite.alpha = 0.55;
     atmosphereSprite.shader = atmosphere;
-    game.insert(game.members.indexOf(game.noteGroup), atmosphereSprite);
+}
+
+function setupChristmasLighting() {
+    if (track == "eggnog-animania" && game.initLuaShader("animania-eggnog-tint")) {
+        var tint = game.createRuntimeShader("animania-eggnog-tint");
+        tint.setFloatArray("blendColor", [125 / 255, 110 / 255, 184 / 255, 0.8]);
+        tint.setFloat("hue", -35);
+        tint.setFloat("brightness", 1);
+        tint.setFloat("contrast", 1);
+        game.dad.shader = tint;
+        game.boyfriend.shader = tint;
+        if (game.gf != null) game.gf.shader = tint;
+        // Foreground and crowd receiving the same light in the original stage.
+        for (index in [17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 30, 31]) {
+            var prop = game.getLuaObject("animaniaProp" + index);
+            if (prop != null) prop.shader = tint;
+        }
+        var snowman = game.getLuaObject("animaniaSnowman");
+        if (snowman != null) snowman.shader = tint;
+    } else if (track == "winter-horrorland-animania" && game.initLuaShader("animania-winter-tint")) {
+        var tint = game.createRuntimeShader("animania-winter-tint");
+        tint.setFloat("hue", -10);
+        tint.setFloat("saturation", -20);
+        game.boyfriend.shader = tint;
+    }
 }
 
 function onCreate() {
@@ -124,15 +174,16 @@ function limitSceneView(left, top, right, bottom) {
 }
 
 function placeLetterboxBelowHud() {
+    if (letterboxCamera != null) return;
     var top = game.getLuaObject("animaniaBarTop");
     var bottom = game.getLuaObject("animaniaBarBottom");
     if (top == null || bottom == null) return;
-    var hudIndex = FlxG.cameras.list.indexOf(game.camHUD);
-    if (hudIndex < 0) return;
 
     letterboxCamera = new FlxCamera(0, 0, FlxG.width, FlxG.height, 1);
     letterboxCamera.bgColor = 0;
-    FlxG.cameras.insert(letterboxCamera, hudIndex, false);
+    FlxG.cameras.add(letterboxCamera, false);
+    var hudDisplayIndex = FlxG.game.getChildIndex(game.camHUD.flashSprite);
+    FlxG.game.setChildIndex(letterboxCamera.flashSprite, hudDisplayIndex);
     top.cameras = [letterboxCamera];
     bottom.cameras = [letterboxCamera];
 }
@@ -143,16 +194,27 @@ function onCreatePost() {
     if (!StringTools.endsWith(track, "-animania")) return;
 
     hard = Difficulty.getString(PlayState.storyDifficulty).toLowerCase() == "hard";
+    christmasParents = track == "cocoa-animania" || track == "eggnog-animania";
+    if (track == "cocoa-animania") {
+        var finishSoloPose = function(animation) {
+            if (game.dad.getAnimationName() != animation) return;
+            if (animation == "cocoaSoloLookLeft") playStageAnimation(game.dad, "cocoaSoloLeft");
+            else if (animation == "cocoaSoloLookRight") playStageAnimation(game.dad, "cocoaSolo");
+        };
+        if (game.dad.isAnimateAtlas) game.dad.onAtlasAnimationComplete = finishSoloPose;
+        else game.dad.animation.onFinish.add(finishSoloPose);
+    }
     setSceneBounds();
     placeLetterboxBelowHud();
     soloLaneSection = switch (track) {
         case "bopeebo-animania": { start: 96, end: 128, enter: 16000, exit: 1000, playerX: -150, opponentX: 0, opponentY: 25, playerSize: 1.075, opponentSize: 0.9 };
-        case "fresh-animania": { start: 116, end: 174, enter: 14550, exit: 2650, playerX: 20 - FlxG.width / 4, opponentX: -100, opponentY: 0, playerSize: 1.1, opponentSize: 0.65 };
+        case "fresh-animania": { start: 116, end: 174, enter: 14550, exit: 2650, playerX: ClientPrefs.data.middleScroll ? 0 : 20 - FlxG.width / 4, opponentX: -100, opponentY: 0, playerSize: 1.1, opponentSize: 0.65 };
         case "cocoa-animania": { start: 146, end: 184, enter: 1750, exit: 4650, playerX: 20 - FlxG.width / 10, opponentX: -40, opponentY: 0, playerSize: 1.05, opponentSize: 0.95 };
         default: null;
     };
 
     if (track == "dad-battle-animania") {
+        prepareDadBattleVideo();
         dadGlow = game.getLuaObject("animaniaHolyGlow");
         var iconFrames = Paths.getSparrowAtlas("icons/animania-beast-animated");
         if (iconFrames != null && game.iconP2 != null && game.dad.curCharacter == "animania-dad-beast") {
@@ -172,6 +234,11 @@ function onCreatePost() {
     }
 
     if (track == "fresh-animania") {
+        freshBlackout = makeSceneLayer(0xFFFFFFFF);
+        freshBlackout.color = 0xFF000000;
+        freshBlackout.alpha = 0;
+        freshSign = game.getLuaObject("animaniaFreshSign");
+        freshPanel = game.getLuaObject("animaniaFreshPanel");
         var sound = Paths.inst(track, "-sfx");
         if (sound != null) {
             freshSfx = new FlxSound().loadEmbedded(sound);
@@ -200,6 +267,7 @@ function onCreatePost() {
     }
 
     if (!ClientPrefs.data.shaders) return;
+    setupChristmasLighting();
 
     if (track == "dad-battle-animania" || track == "winter-horrorland-animania") {
         chroma = cameraShader("chromaticAbberation");
@@ -231,9 +299,9 @@ function onCreatePost() {
         }
     }
     if (track == "winter-horrorland-animania") {
-        setupAtmosphere("animania-snow");
+        setupAtmosphere("animania-snow", game.boyfriendGroup);
         if (atmosphere != null) {
-            atmosphere.setInt("iLayers", ClientPrefs.data.lowQuality ? 12 : 30);
+            atmosphere.setInt("iLayers", ClientPrefs.data.lowQuality ? 10 : 18);
             atmosphere.setFloat("iDepth", 0.3);
             atmosphere.setFloat("iWidth", 0.2);
             atmosphere.setFloat("iSpeed", 0.6);
@@ -243,6 +311,7 @@ function onCreatePost() {
 
 function changeChroma(strength, duration, easing) {
     if (chroma == null) return;
+    if (track == "winter-horrorland-animania") strength = Math.min(0.32, strength * 0.32);
     if (chromaTween != null) chromaTween.cancel();
     if (duration <= 0) {
         chroma.setFloat("strength", strength);
@@ -268,6 +337,87 @@ function updateFreshEffects(position) {
     trippy.setFloat("iTime", time);
     trippy.setFloat("darkness", beat < 144 ? intro * 0.5 : (beat < 208 ? 0.4 : 0));
     trippy.setFloat("intensity", beat < 144 ? intro * 2 : (beat < 208 ? 0.95 : 0));
+}
+
+function updateFreshPanel() {
+    if (freshPanel == null || game.gf == null || game.gf.getAnimationName() != "fresh solo") return;
+    var frame = game.gf.isAnimateAtlas ? game.gf.atlas.anim.curFrame : game.gf.animation.curAnim.curFrame;
+    if (frame >= 1 && freshPanelFrame < 1) {
+        freshPanel.visible = true;
+        FlxTween.tween(freshPanel, { y: -580 }, 6, { startDelay: 6, ease: FlxEase.cubeOut });
+    }
+    if (frame >= 333 && freshPanelFrame < 333) {
+        game.remove(freshPanel, true);
+        game.insert(game.members.indexOf(game.gfGroup) + 1, freshPanel);
+    }
+    if (frame >= 369 && freshPanelFrame < 369) {
+        game.remove(freshPanel, true);
+        game.insert(game.members.indexOf(game.gfGroup), freshPanel);
+    }
+    if (frame >= 389 && freshPanelFrame < 389)
+        FlxTween.tween(freshPanel, { y: -1380 }, 4, { ease: FlxEase.cubeIn });
+    freshPanelFrame = frame;
+}
+
+function freshLightingBeat(beat) {
+    var dad = game.dad;
+    var vignette = game.getLuaObject("animaniaProp27");
+    switch (beat) {
+        case 108:
+            freshDadLayer = game.members.indexOf(game.dadGroup);
+            game.remove(game.dadGroup, true);
+            game.insert(game.members.indexOf(freshBlackout) + 1, game.dadGroup);
+            freshBlackout.alpha = 1;
+            FlxTween.tween(dad, { alpha: 0 }, 0.8, { startDelay: 1.2, ease: FlxEase.cubeOut });
+        case 112:
+            FlxTween.cancelTweensOf(dad, ["alpha"]);
+            dad.alpha = 1;
+            if (freshDadLayer >= 0) {
+                game.remove(game.dadGroup, true);
+                game.insert(freshDadLayer, game.dadGroup);
+                freshDadLayer = -1;
+            }
+            freshBlackout.alpha = 1;
+            FlxTween.tween(freshBlackout, { alpha: 0 }, 7, { ease: FlxEase.smootherStepInOut });
+            if (vignette != null) {
+                vignette.alpha = 1;
+                fadeStageProp("animaniaProp27", 0.8, 12);
+            }
+            for (i in 22...26) {
+                var smoke = game.getLuaObject("animaniaProp" + i);
+                if (smoke != null) smoke.alpha = 1;
+            }
+        case 128:
+            if (freshSign != null) FlxTween.tween(freshSign, { y: -350 }, 4, { ease: FlxEase.sineOut });
+        case 143:
+            if (freshSign != null) FlxTween.tween(freshSign, { y: -1150 }, 7,
+                { startDelay: 12, ease: FlxEase.sineIn });
+        case 144:
+            if (vignette != null) {
+                FlxTween.cancelTweensOf(vignette);
+                vignette.alpha = 0;
+            }
+            FlxTween.cancelTweensOf(freshBlackout);
+            freshBlackout.color = 0xFFFFFFFF;
+            freshBlackout.blend = game.getLuaObject("animaniaProp6").blend;
+            freshBlackout.alpha = 1;
+            FlxTween.tween(freshBlackout, { alpha: 0 }, 1.2, { ease: FlxEase.sineOut });
+            for (i in 22...26) fadeStageProp("animaniaProp" + i, 0, 6);
+        case 208:
+            fadeStageProp("animaniaProp27", 0.5, 3);
+    }
+}
+
+function setChristmasNotePose(note) {
+    if (note.mustPress || note.gfNote || note.noteType == "No Animation" || note.noteType == "Animania Parents Miss") return;
+    var singer = switch (note.noteType) {
+        case "Alt Animation": "-alt";
+        case "Animania Both": "-both";
+        default: "";
+    };
+    note.animSuffix = singer + (game.dad.idleSuffix == "-angry" ? "-angry" : "");
+    // Sustain segments keep the singer's current pose from the head of the note.
+    if (note.isSustainNote) note.noAnimation = true;
 }
 
 function applySpeed(note) {
@@ -405,7 +555,7 @@ function updateDadStrums(elapsed) {
     var kick = Math.max(0, 1 - 12 * elapsed);
     dadArrowKickX *= kick;
     dadArrowKickY *= kick;
-    var postVideo = beat >= 284;
+    var postVideo = dadVideoFinished || (beat >= 284 && dadVideo == null);
     var pulse = postVideo ? Math.max(0, 1 - beat % 2) : 0;
     for (i in 0...4) {
         var opponent = game.opponentStrums.members[i];
@@ -417,9 +567,10 @@ function updateDadStrums(elapsed) {
         var player = game.playerStrums.members[i];
         var base = dadPlayerLanes[i];
         var reveal = FlxEase.quadOut(Math.min(1, Math.max(0, beat - 37 - 0.2 * i)));
-        if (beat >= 223 && beat < 224) reveal = 1 - FlxEase.circOut(beat - 223);
+        if (dadVideo != null) reveal = 0;
+        else if (postVideo) reveal = 1;
+        else if (beat >= 223 && beat < 224) reveal = 1 - FlxEase.circOut(beat - 223);
         else if (beat >= 224 && !postVideo) reveal = 0;
-        else if (postVideo) reveal = FlxEase.sineInOut(Math.min(1, (beat - 284) / 1.75));
         var outro = Math.min(1, Math.max(0, beat - 384));
         player.alpha = reveal * (1 - FlxEase.sineIn(outro));
         player.x = base.x + 50 * (1 - FlxEase.circOut(Math.min(1, Math.max(0, (beat - 37) / 2))));
@@ -479,11 +630,16 @@ function updateSoloLanes() {
     var enter = FlxEase.sineInOut(Math.min(1, Math.max(0, (beat - section.start) * Conductor.crochet / section.enter)));
     var leave = FlxEase.cubeOut(Math.min(1, Math.max(0, (beat - section.end) * Conductor.crochet / section.exit)));
     soloLaneMotion = enter * (1 - leave);
+    var playerShift = section.playerX;
+    if (track == "fresh-animania") {
+        var leftEdge = FlxG.width * 0.36;
+        playerShift = Math.max(playerShift, Math.min(0, leftEdge - soloLaneBases[0].px));
+    }
     for (i in 0...4) {
         var base = soloLaneBases[i];
         var player = game.playerStrums.members[i];
         var opponent = game.opponentStrums.members[i];
-        player.x = base.px + section.playerX * soloLaneMotion;
+        player.x = base.px + playerShift * soloLaneMotion;
         var pulse = track == "bopeebo-animania" ? 0.12 * (1 - beat % 1) : 0;
         var playerScale = base.ps * (1 + (section.playerSize - 1 + pulse) * soloLaneMotion);
         player.scale.set(playerScale, playerScale);
@@ -494,56 +650,124 @@ function updateSoloLanes() {
     }
 }
 
-function showDadBattleVideo(time) {
-    if (dadVideo != null) return;
-    var clip = game.startVideo("animania-dadbattle-silent", true, false, false, false);
-    if (clip == null) return;
+function placeFreshSoloHud() {
+    if (letterboxCamera == null) return;
+    for (name in ["Top", "Bottom", "Stripe1", "Stripe2", "Stripe3", "Banner"]) {
+        var sprite = game.getLuaObject("animaniaSolo" + name);
+        if (sprite != null) sprite.cameras = [letterboxCamera];
+    }
+    var banner = game.getLuaObject("animaniaSoloBanner");
+    var firstLane = game.getPlayerStrums().members[0];
+    if (banner != null && firstLane != null) {
+        var scale = Math.min(banner.scale.x, Math.max(1, firstLane.x + 76) / banner.frameWidth);
+        banner.scale.set(scale, scale);
+        banner.updateHitbox();
+        banner.y = (FlxG.height - banner.height) / 2;
+    }
+}
 
+function prepareDadBattleVideo() {
+    var priorVideo = game.videoCutscene;
+    var priorCutscene = game.inCutscene;
+    var priorPause = game.canPause;
+    var clip = game.startVideo("animania-dadbattle-silent", true, false, false, false);
+    game.videoCutscene = priorVideo;
+    game.inCutscene = priorCutscene;
+    game.canPause = priorPause;
+    if (clip != null) {
+        game.remove(clip, true);
+        dadPreparedVideo = clip;
+    }
+}
+
+function finishDadBattleVideo(clip) {
+    if (dadVideo != clip) return;
+    dadVideo = null;
+    game.videoCutscene = null;
+    dadVideoFinished = true;
+    if (FlxG.state != game || game.endingSong || game.isDead) return;
+    if (!GameClient.isConnected() && !dadClockHeld && Conductor.songPosition > dadResumeBefore)
+        holdDadSongClock(dadResumeBefore);
+    game.camGame.angle = 0;
+    game.camGame.visible = dadCameraVisible;
+    game.camHUD.alpha = dadHudAlpha;
+    game.inCutscene = false;
+    game.canPause = true;
+    releaseDadSongClock();
+    updateDadStrums(0);
+    game.boyfriend.idleSuffix = "";
+    for (note in game.notes.members) if (note != null) setDadNotePose(note);
+    game.dad.idleSuffix = "-alt";
+    game.boyfriend.dance();
+    fadeStageProp("animaniaRedOverlay", 0, 8);
+    fadeStageProp("animaniaHolyGlow", 0.6, 3);
+    new FlxTimer().start(20.75, function(timer) {
+        fadeStageProp("animaniaHolyGlow", 0, 6);
+    });
+    changeChroma(0, 8, FlxEase.sineInOut);
+}
+
+function abortDadBattleVideo(clip) {
+    if (dadVideo != clip) return;
+    finishDadBattleVideo(clip);
+    clip.finishCallback = null;
+    clip.destroy();
+}
+
+function showDadBattleVideo(time) {
+    if (dadVideo != null || dadVideoFinished) return;
+    var clip = dadPreparedVideo;
+    if (clip == null) {
+        dadVideoFinished = true;
+        return;
+    }
+    dadPreparedVideo = null;
     dadVideo = clip;
-    var latest = Math.max(time + 1000, time + 20651);
+    var clipEnd = time + 20633.333;
+    dadResumeBefore = clipEnd;
     for (note in game.unspawnNotes) {
         if (note != null && !note.isSustainNote && !note.ignoreNote && PlayState.isPlayerNote(note)
             && note.strumTime > time + 1000) {
-            latest = note.strumTime;
+            dadResumeBefore = Math.max(time, Math.min(clipEnd, note.strumTime - 650 * game.playbackRate));
             break;
         }
     }
-    dadResumeBefore = Math.max(time, latest - 650 * game.playbackRate);
-    var hudAlpha = game.camHUD.alpha;
+    dadHudAlpha = game.camHUD.alpha;
+    dadCameraVisible = game.camGame.visible;
+    game.camGame.angle = 0;
     game.camHUD.alpha = 0;
     game.inCutscene = true;
     game.canPause = false;
-    holdDadSongClock(time);
-
-    clip.finishCallback = function() {
-        dadVideo = null;
-        game.videoCutscene = null;
-        if (FlxG.state != game || game.endingSong || game.isDead) return;
-        if (!dadClockHeld && Conductor.songPosition > dadResumeBefore)
-            holdDadSongClock(dadResumeBefore);
-        releaseDadSongClock();
-        game.inCutscene = false;
-        game.canPause = true;
-        game.camHUD.alpha = hudAlpha;
-        game.boyfriend.idleSuffix = "";
-        for (note in game.notes.members) if (note != null) setDadNotePose(note);
-        game.dad.idleSuffix = "-alt";
-        game.boyfriend.dance();
-        fadeStageProp("animaniaRedOverlay", 0, 8);
-        fadeStageProp("animaniaHolyGlow", 0.6, 3);
-        new FlxTimer().start(20.75, function(timer) {
-            fadeStageProp("animaniaHolyGlow", 0, 6);
-        });
-        changeChroma(0, 8, FlxEase.sineInOut);
+    game.isPlayNoteNear = false;
+    if (!GameClient.isConnected()) holdDadSongClock(time);
+    game.videoCutscene = clip;
+    game.add(clip);
+    clip.finishCallback = function() { finishDadBattleVideo(clip); };
+    clip.videoSprite.bitmap.rate = game.playbackRate;
+    var frameReady = clip.videoSprite.frameWidth > 0;
+    var mediaPlaying = false;
+    var startSoundtrack = function() {
+        if (dadVideo != clip || dadVideoStarted || !frameReady || !mediaPlaying) return;
+        dadVideoStarted = true;
+        game.camGame.visible = false;
+        if (dadClockHeld && Conductor.songPosition < dadResumeBefore) releaseDadSongClock();
     };
+    clip.videoSprite.bitmap.onFormatSetup.add(function() {
+        frameReady = true;
+        startSoundtrack();
+    });
     clip.videoSprite.bitmap.onPlaying.add(function() {
-        if (dadVideo == clip && dadClockHeld && Conductor.songPosition < dadResumeBefore) releaseDadSongClock();
+        mediaPlaying = true;
+        startSoundtrack();
     });
     clip.videoSprite.bitmap.onEncounteredError.add(function(error) {
-        if (dadVideo == clip) clip.destroy();
+        abortDadBattleVideo(clip);
     });
-    new FlxTimer().start(8 + 25 / Math.max(0.25, game.playbackRate), function(timer) {
-        if (dadVideo == clip) clip.destroy();
+    new FlxTimer().start(3, function(timer) {
+        if (!dadVideoStarted) abortDadBattleVideo(clip);
+    });
+    new FlxTimer().start(5 + 20.633 / Math.max(0.25, game.playbackRate), function(timer) {
+        abortDadBattleVideo(clip);
     });
     clip.play();
 }
@@ -695,6 +919,21 @@ function easeByName(name) {
 }
 
 function onEvent(name, command, data, time) {
+    if (name == "Play Animation" && data == "dad") {
+        if (christmasParents && (command == "singRIGHTmiss" || command == "skibidi")) {
+            game.dad.idleSuffix = command == "singRIGHTmiss" ? "-angry" : "";
+            game.dad.recalculateDanceIdle();
+            if (command == "skibidi") {
+                game.dad.specialAnim = false;
+                game.dad.dance();
+            }
+        } else if (track == "winter-horrorland-animania" && command == "switch") {
+            game.dad.idleSuffix = game.dad.idleSuffix == "-alt" ? "" : "-alt";
+            game.dad.specialAnim = false;
+            game.dad.recalculateDanceIdle();
+            game.dad.dance();
+        }
+    }
     if (name != "Animania Scene") return;
     var args = data.split("|");
     switch (command) {
@@ -704,6 +943,10 @@ function onEvent(name, command, data, time) {
             changeSpeed(args[0] == "player" ? 0 : 1, Std.parseFloat(args[1]), Std.parseFloat(args[2]));
         case "dadbattle video":
             showDadBattleVideo(time);
+        case "solo":
+            if (track == "fresh-animania") placeFreshSoloHud();
+        case "bars":
+            placeLetterboxBelowHud();
         case "phone stand":
             limitSceneView(-775, -260, 1200, 1080);
         case "auto note":
@@ -733,9 +976,17 @@ function onResume() {
 
 function onSpawnNote(note) {
     if (customSpeed) applySpeed(note);
+    if (christmasParents) setChristmasNotePose(note);
     if (track != "dad-battle-animania") return;
     setDadNotePose(note);
     if (note.mustPress || game.noModchart) return;
+    if (!PlayState.isPlayerNote(note)) {
+        // Keep the hit timing and receptor flash without drawing the opponent's incoming notes.
+        note.visible = false;
+        note.multAlpha = 0;
+        note.noteSplashData.disabled = true;
+        return;
+    }
     note.cameras = [game.camGame];
     note.scrollFactor.set(1, 1);
     note.scale.x *= 1.15;
@@ -745,6 +996,10 @@ function onSpawnNote(note) {
 }
 
 function onUpdate(elapsed) {
+    if (christmasParents) {
+        for (note in game.notes.members)
+            if (note != null && note.alive) setChristmasNotePose(note);
+    }
     if (track == "dad-battle-animania") updateDadStrums(elapsed);
     else if (track == "phone-call-animania") updatePhoneStrums();
     else if (soloLaneSection != null) updateSoloLanes();
@@ -755,15 +1010,15 @@ function onUpdatePost(elapsed) {
         if (game.camGame.zoom < sceneMinZoom) game.camGame.zoom = sceneMinZoom;
         game.camGame.updateScroll();
     }
-    if (dadVideo != null && !dadClockHeld && Conductor.songPosition >= dadResumeBefore)
-        holdDadSongClock(dadResumeBefore);
-    if (dadGlow != null && dadGlow.alpha > 0 && game.camGame.zoom != dadGlowZoom) {
-        dadGlowZoom = game.camGame.zoom;
-        dadGlow.setGraphicSize(Math.ceil(game.camGame.width * 1.12 / dadGlowZoom),
-            Math.ceil(game.camGame.height * 1.12 / dadGlowZoom));
-        dadGlow.updateHitbox();
-        dadGlow.setPosition((game.camGame.width - dadGlow.width) / 2,
-            (game.camGame.height - dadGlow.height) / 2);
+    if (dadVideo != null && !dadClockHeld && Conductor.songPosition >= dadResumeBefore) {
+        if (GameClient.isConnected()) abortDadBattleVideo(dadVideo);
+        else holdDadSongClock(dadResumeBefore);
+    }
+    if (game.camGame.zoom != sceneLayerZoom) {
+        sceneLayerZoom = game.camGame.zoom;
+        if (dadGlow != null) fitSceneLayer(dadGlow);
+        if (freshBlackout != null) fitSceneLayer(freshBlackout);
+        if (atmosphereSprite != null) fitSceneLayer(atmosphereSprite);
     }
     if (beastIcon != null && beastIcon.animation.curAnim != null) updateBeastIcon(elapsed);
     if (freshSfx != null && game.endingSong && freshSfx.playing) freshSfx.stop();
@@ -779,7 +1034,10 @@ function onUpdatePost(elapsed) {
         atmosphereTime += elapsed * atmosphereSpeed;
         atmosphere.setFloat("iTime", atmosphereTime);
     }
-    if (track == "fresh-animania") updateFreshEffects(Conductor.songPosition);
+    if (track == "fresh-animania") {
+        updateFreshEffects(Conductor.songPosition);
+        updateFreshPanel();
+    }
     if (duelKind != "") updateDuel();
     if (lockedHealthStrip != null) updateLockedHealth();
 
@@ -814,6 +1072,11 @@ function goodNoteHit(note, character) {
 
 function opponentNoteHit(note, character) {
     if (note == null || game.inCutscene) return;
+    if (christmasParents && note.isSustainNote && !note.gfNote) {
+        var pose = ["singLEFT", "singDOWN", "singUP", "singRIGHT"][note.noteData] + note.animSuffix;
+        var playing = game.dad.getAnimationName();
+        if (playing == pose || playing == pose + "-loop") game.dad.holdTimer = 0;
+    }
     if (track == "dad-battle-animania" && !ClientPrefs.data.lowQuality) {
         if (game.health > 0.1) {
             var loss = note.isSustainNote ? 0.075 * FlxG.elapsed : 0.0125;
@@ -830,6 +1093,7 @@ function opponentNoteHit(note, character) {
 }
 
 function onBeatHit() {
+    if (freshBlackout != null) freshLightingBeat(game.curBeat);
     if (track == "bopeebo-animania" && game.curBeat == 96) {
         var vignette = game.getLuaObject("animaniaProp27");
         if (vignette != null) {
@@ -842,9 +1106,9 @@ function onBeatHit() {
         else if (game.curBeat == 86) atmosphere.setFloat("iSpeed", 0.9);
         else if (game.curBeat == 87) {
             atmosphereSprite.color = 0xFFEB6083;
-            atmosphere.setFloat("iWidth", 0.9);
+            atmosphere.setFloat("iWidth", 0.65);
             atmosphereSpeed = 5;
-            FlxTween.tween(atmosphereSprite, { alpha: 1 }, 1.6, { ease: FlxEase.sineInOut });
+            FlxTween.tween(atmosphereSprite, { alpha: 0.7 }, 1.6, { ease: FlxEase.sineInOut });
         } else if (game.curBeat == 216 || game.curBeat == 264) {
             atmosphereSpeed = 0.4;
         } else if (game.curBeat == 240 || game.curBeat == 280) {
@@ -860,6 +1124,10 @@ function onBeatHit() {
 
 function onDestroy() {
     restoreSelectedSkin();
+    if (dadPreparedVideo != null) {
+        dadPreparedVideo.destroy();
+        dadPreparedVideo = null;
+    }
     if (freshSfx != null) {
         FlxG.sound.list.remove(freshSfx);
         freshSfx.destroy();

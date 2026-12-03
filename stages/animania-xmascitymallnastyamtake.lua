@@ -6,7 +6,7 @@ local scenery = {
     {tag = "animaniaProp4", image = "stages/xMassCityMallNasty/rails", x = -40, y = -1305, sx = 1, sy = 1, scrollX = 0.8, scrollY = 0.8, kind = "sparrow", low = nil, anims = {{id = "idle", prefix = "rail0", indices = "", fps = 24, looped = true, dx = nil, dy = nil}}, start = "idle", alpha = nil, angle = nil, antialias = nil, color = nil, blend = nil, dance = nil},
     {tag = "animaniaProp5", image = "stages/xMassCityMallNasty/rails", x = -2735, y = -1305, sx = 1, sy = 1, scrollX = 0.8, scrollY = 0.8, kind = "sparrow", low = nil, anims = {{id = "idle", prefix = "rail0", indices = "", fps = 24, looped = true, dx = nil, dy = nil}}, start = "idle", alpha = nil, angle = nil, antialias = nil, color = nil, blend = nil, dance = nil},
     {tag = "animaniaProp6", image = "stages/xMassCityMallNasty/fog1", x = -2150, y = -1575, sx = 1, sy = 1, scrollX = 0.825, scrollY = 0.825, kind = "static", low = nil, anims = nil, start = nil, alpha = 0.57, angle = nil, antialias = nil, color = nil, blend = "overlay", dance = nil},
-    {tag = "animaniaProp7", image = "stages/xMassCityMallNasty/fog1", x = -2150, y = -1575, sx = 1, sy = 1, scrollX = 0.825, scrollY = 0.825, kind = "static", low = nil, anims = nil, start = nil, alpha = 0.6, angle = nil, antialias = nil, color = nil, blend = "normal", dance = nil},
+    {tag = "animaniaProp7", image = "stages/xMassCityMallNasty/fog1", x = -2150, y = -1575, sx = 1, sy = 1, scrollX = 0.825, scrollY = 0.825, kind = "static", low = nil, anims = nil, start = nil, alpha = 0.25, angle = nil, antialias = nil, color = nil, blend = "normal", dance = nil},
     {tag = "animaniaProp8", image = "stages/xMassCityMallNasty/dead_guys", x = -1450, y = -1425, sx = 1, sy = 1, scrollX = 0.845, scrollY = 0.845, kind = "sparrow", low = true, anims = {{id = "idle", prefix = "dummy", indices = "", fps = 24, looped = true, dx = nil, dy = nil}}, start = "idle", alpha = nil, angle = nil, antialias = nil, color = nil, blend = nil, dance = nil},
     {tag = "animaniaProp9", image = "stages/xMassCityMallNasty/dead_guys", x = -970, y = -1445, sx = 1, sy = 1, scrollX = 0.845, scrollY = 0.845, kind = "sparrow", low = true, anims = {{id = "idle", prefix = "castle", indices = "", fps = 24, looped = true, dx = nil, dy = nil}}, start = "idle", alpha = nil, angle = nil, antialias = nil, color = nil, blend = nil, dance = nil},
     {tag = "animaniaProp10", image = "stages/xMassCityMallNasty/dead_guys", x = 125, y = -1415, sx = 1, sy = 1, scrollX = 0.845, scrollY = 0.845, kind = "sparrow", low = true, anims = {{id = "idle", prefix = "zona", indices = "", fps = 24, looped = true, dx = nil, dy = nil}}, start = "idle", alpha = nil, angle = nil, antialias = nil, color = nil, blend = nil, dance = nil},
@@ -19,7 +19,7 @@ local scenery = {
     {tag = "animaniaSnowman", image = "stages/xMassCityMallNasty/snowman", x = 350, y = -450, sx = 1, sy = 1, scrollX = 1.2, scrollY = 1.2, kind = "static", low = nil, anims = nil, start = nil, alpha = nil, angle = nil, antialias = nil, color = nil, blend = nil, dance = nil},
     {tag = "animaniaProp18", image = "stages/xMassCityMallNasty/ceiling guts", x = -2850, y = -1950, sx = 1, sy = 1, scrollX = 1.05, scrollY = 1.05, kind = "static", low = true, anims = nil, start = nil, alpha = nil, angle = nil, antialias = nil, color = nil, blend = nil, dance = nil},
     {tag = "animaniaProp19", image = "stages/xMassCityMallNasty/horrorlight", x = -2750, y = -1780, sx = 1, sy = 1, scrollX = 1, scrollY = 1, kind = "static", low = nil, anims = nil, start = nil, alpha = nil, angle = nil, antialias = nil, color = nil, blend = "overlay", dance = nil},
-    {tag = "animaniaProp20", image = "stages/xMassCityMallNasty/darklight", x = -2350, y = -1600, sx = 2.15, sy = 2.15, scrollX = 0.8, scrollY = 0.8, kind = "static", low = nil, anims = nil, start = nil, alpha = nil, angle = nil, antialias = nil, color = nil, blend = "multiply", dance = nil},
+    {tag = "animaniaProp20", image = "stages/xMassCityMallNasty/darklight", x = -2350, y = -1600, sx = 2.15, sy = 2.15, scrollX = 0.8, scrollY = 0.8, kind = "static", low = nil, anims = nil, start = nil, alpha = 0.95, angle = nil, antialias = nil, color = nil, blend = "multiply", dance = nil},
     {tag = "animaniaTentacleLeft", image = "stages/xMassCityMallNasty/tentacles", x = -200, y = 170, sx = 1, sy = 1, scrollX = 1, scrollY = 1, kind = "sparrow", low = nil, anims = {{id = "tick", prefix = "warn splash left", indices = "", fps = 24, looped = false, dx = nil, dy = nil}, {id = "attack", prefix = "root attack left", indices = "", fps = 24, looped = false, dx = nil, dy = nil}}, start = "attack", alpha = 0, angle = nil, antialias = nil, color = nil, blend = nil, dance = nil},
     {tag = "animaniaTentacleRight", image = "stages/xMassCityMallNasty/tentacles", x = 750, y = 150, sx = 1, sy = 1, scrollX = 1, scrollY = 1, kind = "sparrow", low = nil, anims = {{id = "tick", prefix = "warn splash right", indices = "", fps = 24, looped = false, dx = nil, dy = nil}, {id = "attack", prefix = "root attack right", indices = "", fps = 24, looped = false, dx = nil, dy = nil}}, start = "attack", alpha = 0, angle = nil, antialias = nil, color = nil, blend = nil, dance = nil},
 }
@@ -31,6 +31,48 @@ local isPhone = false
 local sceneCreated = false
 local bopInterval, bopIntensity = 4, 1
 local lastZoom = stageZoom
+local hangerY = {}
+local darkLight = 'animaniaProp20'
+local fog = 'animaniaProp7'
+local winterLightCues = {
+    [8] = {0.7, 41 / 24, 'cubeOut'},
+    [22] = {0.85, 15 / 24, 'linear'},
+    [40] = {1, 25 / 24, 'quadInOut'},
+    [56] = {0.6, 30 / 24, 'quadInOut'},
+    [72] = {1, 56 / 24, 'linear'},
+    [84] = {0, 12 / 24, 'cubeOut'}
+}
+
+local function createWinterProps()
+    local assets = 'stages/xMassCityMallNasty/'
+    if not lowQuality then
+        for i, x in ipairs({-2000, 625}) do
+            local tag = 'animaniaWinterTV' .. i
+            makeFlxAnimateSprite(tag, x, -915, assets .. 'TV')
+            addAnimationBySymbolIndices(tag, 'off', 'RENDER/TVLEFT', '4', 24, false)
+            addAnimationBySymbolIndices(tag, 'noise', 'RENDER/TVLEFT', '0,1,2,3', 24, false)
+            playAnim(tag, 'off', true)
+            setScrollFactor(tag, 0.8, 0.8)
+            setProperty(tag .. '.flipX', i == 1)
+        end
+        makeFlxAnimateSprite('animaniaWinterCreeps', -1000, 175, assets .. 'bg creeps')
+        addAnimationBySymbol('animaniaWinterCreeps', 'snow', 'bg creeps', 24, true)
+        playAnim('animaniaWinterCreeps', 'snow', true)
+        setScrollFactor('animaniaWinterCreeps', 0.95, 0.95)
+        for i = 8, 12 do
+            local tag = 'animaniaProp' .. i
+            hangerY[i] = getProperty(tag .. '.y')
+            setProperty(tag .. '.y', hangerY[i] - 750)
+        end
+    end
+    makeAnimatedLuaSprite('animaniaWinterSkull', assets .. 'skull', -200, -300)
+    addAnimationByPrefix('animaniaWinterSkull', 'flash', 'skull-troll_gif', 24, false)
+    setGraphicSize('animaniaWinterSkull', 750, 700)
+    setScrollFactor('animaniaWinterSkull', 0.9, 0.9)
+    setBlendMode('animaniaWinterSkull', 'add')
+    setProperty('animaniaWinterSkull.flipX', true)
+    setProperty('animaniaWinterSkull.alpha', 0)
+end
 
 function onCreate()
     for _, prop in ipairs(scenery) do
@@ -81,6 +123,7 @@ function onCreate()
         makeGraphic(tag, screenWidth, screenHeight, '000000')
         setObjectCamera(tag, 'other')
     end
+    createWinterProps()
 end
 
 function onCreatePost()
@@ -90,6 +133,16 @@ function onCreatePost()
         local layer = layerOrder[i]
         if available[layer] then setObjectOrder(layer, 0) end
     end
+    if not lowQuality then
+        for _, tag in ipairs({'animaniaWinterTV1', 'animaniaWinterTV2'}) do
+            addLuaSprite(tag, true)
+            setObjectOrder(tag, getObjectOrder('animaniaProp6'))
+        end
+        addLuaSprite('animaniaWinterCreeps', true)
+        setObjectOrder('animaniaWinterCreeps', getObjectOrder('animaniaProp14'))
+    end
+    addLuaSprite('animaniaWinterSkull', true)
+    setObjectOrder('animaniaWinterSkull', getObjectOrder('animaniaProp15'))
     addLuaSprite('animaniaBarTop', true)
     addLuaSprite('animaniaBarBottom', true)
     if isPhone then
@@ -158,6 +211,33 @@ function onUpdatePost()
 end
 
 function onBeatHit()
+    local cue = winterLightCues[curBeat]
+    if cue then
+        cancelTween('animaniaWinterLight')
+        doTweenAlpha('animaniaWinterLight', darkLight, cue[1] * 0.75, cue[2], cue[3])
+    end
+    if curBeat == 8 then
+        setProperty(darkLight .. '.alpha', 0.30)
+        setProperty(fog .. '.alpha', 1)
+        doTweenAlpha('animaniaWinterFog', fog, 0.6, 41 / 24, 'cubeOut')
+        if not lowQuality then
+            playAnim('animaniaWinterTV1', 'noise', true)
+            playAnim('animaniaWinterTV2', 'noise', true)
+        end
+    elseif curBeat == 88 and not lowQuality then
+        doTweenY('animaniaWinterCreepsRise', 'animaniaWinterCreeps', -325, 1.95, 'sineOut')
+        for i = 8, 12 do
+            doTweenY('animaniaHangerDrop' .. i, 'animaniaProp' .. i, hangerY[i] - 50, 0.85, 'cubeInOut')
+        end
+    elseif curBeat == 148 then
+        playAnim('animaniaWinterSkull', 'flash', true)
+        doTweenAlpha('animaniaWinterSkullIn', 'animaniaWinterSkull', 0.15, 0.15, 'backOut')
+        runTimer('animaniaWinterSkullOut', 52 / 24)
+    end
+    if curBeat == 88 then
+        setProperty(fog .. '.alpha', 1)
+        doTweenAlpha('animaniaWinterFog', fog, 0.7, 18 / 24, 'cubeOut')
+    end
     if curBeat % bopInterval == 0 and bopIntensity > 0 then
         triggerEvent('Add Camera Zoom', tostring(0.015 * bopIntensity), tostring(0.03 * bopIntensity))
     end
@@ -165,5 +245,11 @@ function onBeatHit()
         if prop.loaded and prop.dance and curBeat % prop.dance == 0 then
             playAnim(prop.tag, prop.start, true)
         end
+    end
+end
+
+function onTimerCompleted(tag)
+    if tag == 'animaniaWinterSkullOut' then
+        doTweenAlpha(tag, 'animaniaWinterSkull', 0, 0.35, 'smootherStepInOut')
     end
 end

@@ -56,8 +56,7 @@ float snowing(in vec2 uv)
 
 void main()
 {
-    vec4 texColor = flixel_texture2D(bitmap, openfl_TextureCoordv);
-    float alpha = snowing(openfl_TextureCoordv.xy * EFFECT_SCALE) * 1.25;
-    vec3 flakeColor = texColor.rgb;
-    gl_FragColor = vec4(flakeColor * alpha, alpha * texColor.a);
+    vec4 tint = flixel_texture2D(bitmap, openfl_TextureCoordv);
+    float flakes = clamp(snowing(openfl_TextureCoordv.xy * EFFECT_SCALE), 0.0, 0.65);
+    gl_FragColor = tint * flakes;
 }

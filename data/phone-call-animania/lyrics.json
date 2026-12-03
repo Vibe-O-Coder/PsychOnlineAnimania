@@ -1,0 +1,99 @@
+[
+  {
+    "start": 8680,
+    "end": 9720,
+    "text": "Komi san?",
+    "emphasis": [
+      [
+        0,
+        9,
+        "f7e2ff",
+        null
+      ]
+    ]
+  },
+  {
+    "start": 10320,
+    "end": 11100,
+    "text": "Hi,",
+    "emphasis": [
+      [
+        0,
+        3,
+        "f7e2ff",
+        null
+      ]
+    ]
+  },
+  {
+    "start": 11100,
+    "end": 12100,
+    "text": "I'm listening.",
+    "emphasis": [
+      [
+        0,
+        14,
+        "f7e2ff",
+        null
+      ]
+    ]
+  },
+  {
+    "start": 64700,
+    "end": 66222,
+    "text": "Tadano kun...",
+    "emphasis": [
+      [
+        0,
+        13,
+        "f9e1ff",
+        null
+      ]
+    ]
+  },
+  {
+    "start": 132266,
+    "end": 133004,
+    "text": "Ta-",
+    "emphasis": [
+      [
+        0,
+        3,
+        "f9e1ff",
+        null
+      ]
+    ]
+  },
+  {
+    "start": 133000,
+    "end": 134524,
+    "text": "Ta-Tadano kun...",
+    "emphasis": [
+      [
+        0,
+        16,
+        "f9e1ff",
+        null
+      ]
+    ]
+  },
+  {
+    "start": 134520,
+    "end": 136391,
+    "text": "Ta-Tadano kun...\nThank you.",
+    "emphasis": [
+      [
+        0,
+        16,
+        "f9e1ff",
+        null
+      ],
+      [
+        17,
+        27,
+        "f9e1ff",
+        null
+      ]
+    ]
+  }
+]

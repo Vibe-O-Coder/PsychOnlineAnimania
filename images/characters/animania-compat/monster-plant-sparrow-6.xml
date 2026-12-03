@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="monster-plant-sparrow-6.png">
+  <SubTexture name="anim015_0000" x="2450" y="2" width="811" height="384" frameX="-57" frameY="-6" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim015_0001" x="2450" y="2" width="811" height="384" frameX="-57" frameY="-6" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim015_0002" x="1633" y="2" width="813" height="401" frameX="-56" frameY="-7" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim015_0003" x="1633" y="2" width="813" height="401" frameX="-56" frameY="-7" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim015_0004" x="817" y="2" width="812" height="424" frameX="-57" frameY="-7" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim015_0005" x="817" y="2" width="812" height="424" frameX="-57" frameY="-7" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim015_0006" x="2" y="2" width="811" height="464" frameX="-57" frameY="-7" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim015_0007" x="2" y="2" width="811" height="464" frameX="-57" frameY="-7" frameWidth="912" frameHeight="827"/>
+</TextureAtlas>

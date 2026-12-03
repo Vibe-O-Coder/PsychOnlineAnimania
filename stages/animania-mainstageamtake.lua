@@ -39,8 +39,67 @@ local isPhone = false
 local sceneCreated = false
 local bopInterval, bopIntensity = 4, 1
 local lastZoom = stageZoom
+local isFresh, isBopeebo
+local lamps = { 'animaniaProp17', 'animaniaProp18', 'animaniaProp19', 'animaniaProp20' }
+local beams = {}
+local colors = { '00F9FF', '2BFF00', 'FF4F00', 'CC00FF', 'FF0064' }
+
+local function createLights()
+    for i, lamp in ipairs(lamps) do
+        local x, y = getProperty(lamp .. '.x'), getProperty(lamp .. '.y')
+        local ray, ring = 'animaniaRay' .. i, 'animaniaRing' .. i
+        makeAnimatedLuaSprite(ray, 'stages/mainStageAmTake/spotlight', x - 160, y + 25)
+        makeAnimatedLuaSprite(ring, 'stages/mainStageAmTake/spotlight', x + 103, y + 195)
+        addAnimationByPrefix(ray, 'light', 'spotlight ray', 1, false)
+        addAnimationByPrefix(ring, 'light', 'spotlight ring', 1, false)
+        setBlendMode(ray, 'add')
+        setBlendMode(ring, 'multiply')
+        setProperty(ray .. '.origin.x', 290)
+        setProperty(ray .. '.origin.y', 80)
+        setProperty(ring .. '.origin.x', 40)
+        setProperty(ring .. '.origin.y', -79)
+        for _, tag in ipairs({ring, ray}) do
+            setScrollFactor(tag, 1.1, 1.1)
+            setProperty(tag .. '.alpha', 0)
+            addLuaSprite(tag, true)
+            setObjectOrder(tag, getObjectOrder(lamp) + 1)
+        end
+        beams[i] = {ray, ring}
+        playAnim(lamp, 'off', true)
+    end
+    setProperty('animaniaProp5.alpha', 0)
+    setProperty('animaniaProp6.alpha', 0)
+    setProperty('animaniaProp26.alpha', 1)
+end
+
+local function lightStage(color, strength, angles, fade)
+    for i, lamp in ipairs(lamps) do
+        local aim = getRandomFloat(-18, 18)
+        if angles then aim = angles[i] end
+        local on = strength > 0 and aim ~= false
+        playAnim(lamp, on and 'on' or 'off', true)
+        if on then doTweenAngle('animaniaLamp' .. i, lamp, aim, 0.3, 'circOut') end
+        for _, tag in ipairs(beams[i]) do
+            cancelTween(tag .. 'Fade')
+            setProperty(tag .. '.color', getColorFromHex(color))
+            setProperty(tag .. '.alpha', on and strength or 0)
+            if on and fade then doTweenAlpha(tag .. 'Fade', tag, 0, fade, 'sineOut') end
+        end
+    end
+    local floorOn = strength > 0 and not angles
+    playAnim('animaniaProp4', floorOn and 'on' or 'off', true)
+    for _, tag in ipairs({'animaniaProp5', 'animaniaProp6'}) do
+        cancelTween(tag .. 'Fade')
+        setProperty(tag .. '.color', getColorFromHex(color))
+        setProperty(tag .. '.alpha', floorOn and 0.9 or 0)
+        if floorOn and fade then doTweenAlpha(tag .. 'Fade', tag, 0, fade, 'sineOut') end
+    end
+end
 
 function onCreate()
+    local song = songName:lower():gsub(' ', '-')
+    isFresh = song == 'fresh-animania'
+    isBopeebo = song == 'bopeebo-animania'
     for _, prop in ipairs(scenery) do
         if not (prop.low and lowQuality) then
             if prop.kind == 'animate' then
@@ -89,6 +148,16 @@ function onCreate()
         makeGraphic(tag, screenWidth, screenHeight, '000000')
         setObjectCamera(tag, 'other')
     end
+    if isFresh then
+        makeFlxAnimateSprite('animaniaFreshSign', 325, -1150, 'stages/mainStageAmTake/solotime_cardboard')
+        local sign = 'EVERYTHING/STAGE/RENDER/solotime sign'
+        addAnimationBySymbolIndices('animaniaFreshSign', 'off', sign, '0', 24, false)
+        addAnimationBySymbolIndices('animaniaFreshSign', 'turn', sign, '1,2,3,4,5,6,7,8', 24, false)
+        addAnimationBySymbolIndices('animaniaFreshSign', 'on', sign, '9,10,11,12', 24, true)
+        playAnim('animaniaFreshSign', 'off', true)
+        makeLuaSprite('animaniaFreshPanel', 'stages/mainStageAmTake/gf_event', 520, -1380)
+        setProperty('animaniaFreshPanel.visible', false)
+    end
 end
 
 function onCreatePost()
@@ -97,6 +166,13 @@ function onCreatePost()
     for i = #layerOrder, 1, -1 do
         local layer = layerOrder[i]
         if available[layer] then setObjectOrder(layer, 0) end
+    end
+    if isFresh or isBopeebo then createLights() end
+    if isFresh then
+        for _, tag in ipairs({'animaniaFreshSign', 'animaniaFreshPanel'}) do
+            addLuaSprite(tag, true)
+            setObjectOrder(tag, getObjectOrder('gfGroup'))
+        end
     end
     addLuaSprite('animaniaBarTop', true)
     addLuaSprite('animaniaBarBottom', true)
@@ -163,9 +239,36 @@ function onUpdatePost()
         lastZoom = zoom
         setProperty('defaultCamZoom', zoom)
     end
+    for i, parts in ipairs(beams) do
+        local angle = getProperty(lamps[i] .. '.angle')
+        for _, tag in ipairs(parts) do setProperty(tag .. '.angle', angle) end
+    end
+    if isFresh and getProperty('animaniaFreshSign.anim.curSymbol.name') == 'turn'
+        and getProperty('animaniaFreshSign.anim.finished') then
+        playAnim('animaniaFreshSign', 'on', true)
+    end
 end
 
 function onBeatHit()
+    if isFresh then
+        if curBeat == 48 then
+            lightStage('99FFFF', 0.45, {15, -20, false, 40})
+        elseif curBeat == 56 or curBeat == 72 or curBeat == 112 or curBeat == 208 then
+            lightStage('99FFFF', 0.45, {-35, false, 15, -20})
+        elseif curBeat == 65 then
+            lightStage('99FFFF', 0.3, {-25, -20, 15, 25})
+        elseif curBeat >= 74 and curBeat <= 76 then
+            lightStage('99FFFF', 0.7, nil, 0.5)
+        elseif curBeat == 80 or curBeat == 206 then
+            lightStage('FFFFFF', 0)
+        elseif curBeat >= 144 and curBeat < 206 and (curBeat < 176 or curBeat % 2 == 0) then
+            lightStage(colors[curBeat % #colors + 1], 0.68, nil, curBeat < 176 and 0.53 or 0.95)
+        end
+        if curBeat == 143 then playAnim('animaniaFreshSign', 'turn', true) end
+    elseif isBopeebo then
+        if curBeat == 96 then lightStage('99FFFF', 0.45, {-35, false, 15, -20}) end
+        if curBeat == 128 then lightStage('FFFFFF', 0) end
+    end
     if curBeat % bopInterval == 0 and bopIntensity > 0 then
         triggerEvent('Add Camera Zoom', tostring(0.015 * bopIntensity), tostring(0.03 * bopIntensity))
     end

@@ -1,6 +1,5 @@
 #pragma header
 uniform float iTime;
-uniform vec2 iResolution;
 uniform float iFireflyCount;
 uniform float iFarFireflyCount;
 uniform float uFireflySize;
@@ -32,7 +31,6 @@ float glowFalloffSq(float d2) {
 
 void main() {
     vec2 uv = openfl_TextureCoordv * 2.0 - 1.0;
-    float intensity = 0.0;
     float alpha = 0.0;
 
     for (float i = 0.0; i < MAX_FIREFLIES; i++) {
@@ -50,7 +48,6 @@ void main() {
         float d2 = dot(diff, diff);
         float glow = glowFalloffSq(d2);
         glow *= 0.35 + 0.65 * (0.5 + 0.5 * sin(angle * 1.35));
-        intensity += glow;
         alpha += glow;
     }
 
@@ -70,11 +67,11 @@ void main() {
         float d2 = dot(diff, diff);
         float glow = glowFalloffSq(d2);
         glow *= 0.25 + 0.55 * (0.5 + 0.5 * sin(angle * 1.15));
-        intensity += glow;
         alpha += glow;
     }
 
     alpha = clamp(alpha, 0.0, 1.0);
     vec3 color = mix(coolColor, warmColor, alpha);
-    gl_FragColor = vec4(color * intensity, alpha);
+    alpha *= flixel_texture2D(bitmap, openfl_TextureCoordv).a;
+    gl_FragColor = vec4(color * alpha, alpha);
 }

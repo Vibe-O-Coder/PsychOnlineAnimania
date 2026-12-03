@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="monster-plant-sparrow-3.png">
+  <SubTexture name="anim000_0000" x="1556" y="2" width="803" height="620" frameX="-63" frameY="-8" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim000_0001" x="2363" y="2" width="803" height="620" frameX="-63" frameY="-8" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim000_0002" x="3170" y="2" width="803" height="620" frameX="-63" frameY="-8" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim000_0012" x="3238" y="627" width="805" height="618" frameX="-62" frameY="-8" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim000_0013" x="2" y="1251" width="805" height="618" frameX="-62" frameY="-8" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim000_0014" x="811" y="1251" width="805" height="618" frameX="-62" frameY="-8" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim000_0015" x="3220" y="1873" width="804" height="616" frameX="-63" frameY="-8" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim000_0016" x="2" y="2494" width="804" height="616" frameX="-63" frameY="-8" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim000_0017" x="810" y="2494" width="804" height="616" frameX="-63" frameY="-8" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim000_0018" x="811" y="627" width="805" height="619" frameX="-62" frameY="-8" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim000_0019" x="1620" y="627" width="805" height="619" frameX="-62" frameY="-8" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim000_0020" x="2429" y="627" width="805" height="619" frameX="-62" frameY="-8" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim007_0002" x="810" y="3114" width="803" height="605" frameX="-73" frameY="-9" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim007_0003" x="810" y="3114" width="803" height="605" frameX="-73" frameY="-9" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim007_0004" x="2393" y="3114" width="805" height="604" frameX="-72" frameY="-9" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim007_0005" x="2393" y="3114" width="805" height="604" frameX="-72" frameY="-9" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim007_0010" x="3202" y="3114" width="805" height="604" frameX="-72" frameY="-9" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim007_0011" x="3202" y="3114" width="805" height="604" frameX="-72" frameY="-9" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim008_0000" x="3202" y="3114" width="805" height="604" frameX="-72" frameY="-9" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim008_0001" x="3202" y="3114" width="805" height="604" frameX="-72" frameY="-9" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim009_0010" x="2" y="2" width="773" height="621" frameX="-69" frameY="-8" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim009_0011" x="779" y="2" width="773" height="621" frameX="-69" frameY="-8" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim010_0000" x="1618" y="2494" width="796" height="610" frameX="-65" frameY="-7" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim010_0001" x="2418" y="2494" width="796" height="610" frameX="-65" frameY="-7" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim010_0002" x="1602" y="1873" width="805" height="616" frameX="-64" frameY="-6" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim010_0003" x="2411" y="1873" width="805" height="616" frameX="-64" frameY="-6" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim010_0006" x="2392" y="1251" width="811" height="617" frameX="-63" frameY="-3" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim010_0007" x="3207" y="1251" width="811" height="617" frameX="-63" frameY="-3" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim010_0008" x="2" y="1873" width="796" height="617" frameX="-65" frameY="-4" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim010_0009" x="802" y="1873" width="796" height="617" frameX="-65" frameY="-4" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim010_0014" x="1620" y="1251" width="768" height="618" frameX="-68" frameY="-7" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim019_0002" x="2" y="627" width="805" height="620" frameX="-61" frameY="-9" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim019_0003" x="2" y="627" width="805" height="620" frameX="-61" frameY="-9" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim019_0012" x="3218" y="2494" width="804" height="609" frameX="-61" frameY="-9" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim019_0013" x="2" y="3114" width="804" height="609" frameX="-61" frameY="-9" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim020_0020" x="1617" y="3114" width="772" height="604" frameX="-62" frameY="-8" frameWidth="912" frameHeight="827"/>
+  <SubTexture name="anim021_0004" x="1617" y="3114" width="772" height="604" frameX="-62" frameY="-8" frameWidth="912" frameHeight="827"/>
+</TextureAtlas>
