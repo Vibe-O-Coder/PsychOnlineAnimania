@@ -101,11 +101,6 @@ function onCreatePost()
     end
     addLuaSprite('animaniaBarTop', true)
     addLuaSprite('animaniaBarBottom', true)
-    if isPhone then
-        setScrollFactor('dad', 0.9, 0.95)
-    end
-    addCharacterToList('animania-tadano-stand', 'boyfriend')
-    addCharacterToList('animania-komi-stand', 'dad')
     sceneCreated = true
 end
 

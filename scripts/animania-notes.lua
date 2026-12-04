@@ -6,12 +6,6 @@ local phoneBlack = 'animaniaPhoneBlack'
 local mallBlack = 'animaniaMallBlack'
 local phoneStartX
 
-local animations = {
-    ['Animania Parents Miss'] = 'singRIGHTmiss',
-    ['Animania Cheer'] = 'cheer',
-    ['Animania Erect Up'] = 'erect up'
-}
-
 local function fullScreenBlack(tag)
     makeLuaSprite(tag, nil, 0, 0)
     makeGraphic(tag, screenWidth, screenHeight, '000000')
@@ -37,9 +31,6 @@ function onCreatePost()
         setObjectCamera(phoneTitle, 'other')
         setProperty(phoneTitle .. '.alpha', 0)
         addLuaSprite(phoneTitle, true)
-    elseif track == 'dad battle animania' then
-        setProperty('boyfriend.idleSuffix', '-angry')
-        characterDance('boyfriend')
     end
 end
 
@@ -185,17 +176,17 @@ function onTweenCompleted(tag)
     end
 end
 
-local function playSpecial(character, kind, sustain)
-    local anim = animations[kind]
-    if sustain or not anim then return end
-    playAnim(character, anim, true)
-    setProperty(character .. '.specialAnim', true)
+local function playSpecial(character, bfSide, kind, sustain)
+    if sustain or not animaniaPlayChartNote then return end
+    if kind == 'Animania Parents Miss' or kind == 'Animania Cheer' or kind == 'Animania Erect Up' then
+        animaniaPlayChartNote(character, bfSide, kind)
+    end
 end
 
-function goodNoteHit(id, direction, kind, sustain)
-    playSpecial('boyfriend', kind, sustain)
+function goodNoteHit(id, direction, kind, sustain, character)
+    playSpecial(character, true, kind, sustain)
 end
 
-function opponentNoteHit(id, direction, kind, sustain)
-    playSpecial('dad', kind, sustain)
+function opponentNoteHit(id, direction, kind, sustain, character)
+    playSpecial(character, false, kind, sustain)
 end

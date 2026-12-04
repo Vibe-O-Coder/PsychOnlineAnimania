@@ -5,16 +5,17 @@ import online.GameClient;
 import substates.PauseSubState;
 
 var track = "";
+var onlineMatch = false;
 var selectedSkin = null;
 var dadPreparedVideo = null;
 var dadVideo = null;
-var dadVideoStarted = false;
-var dadVideoFinished = false;
-var dadHudAlpha = 1.0;
+var dadVideoReady = false;
+var dadVideoWarmed = false;
+var dadVideoCue = -1.0;
+var dadRepriseAt = -1.0;
+var dadVideoDuration = 20633.333;
 var dadCameraVisible = true;
-var dadClockHeld = false;
-var dadHeldPosition = 0.0;
-var dadResumeBefore = 0.0;
+var dadStageArrows = false;
 var dadPlayerLanes = [];
 var dadArrowKickX = 0.0;
 var dadArrowKickY = 0.0;
@@ -63,6 +64,7 @@ var duelTarget = 0.0;
 var duelBeat = 0.0;
 var lastCue = -1;
 var leftTentacle = true;
+var lastRemotePose = null;
 
 function cameraShader(name) {
     if (!game.initLuaShader(name)) return null;
@@ -77,6 +79,13 @@ function playStageAnimation(character, animation) {
     if (character == null || !character.animExists(animation)) return;
     character.playAnim(animation, true);
     character.specialAnim = true;
+}
+
+function setStageIdle(character, suffix) {
+    character.idleSuffix = suffix;
+    character.specialAnim = false;
+    character.recalculateDanceIdle();
+    character.dance();
 }
 
 function fitSceneLayer(sprite) {
@@ -134,9 +143,11 @@ function onCreate() {
     track = Paths.formatToSongPath(PlayState.SONG.song);
     if (!StringTools.endsWith(track, "-animania")) return;
 
-    // The character, stage positions, and vocal tracks in these charts are authored together.
-    selectedSkin = ClientPrefs.data.currentSkin;
-    ClientPrefs.data.currentSkin = null;
+    onlineMatch = GameClient.isConnected();
+    if (!onlineMatch) {
+        selectedSkin = ClientPrefs.data.currentSkin;
+        ClientPrefs.data.currentSkin = null;
+    }
 
     if (ClientPrefs.data.pauseMusic != "None") {
         var suffix = track == "phone-call-animania" ? "phonecall" : switch (track) {
@@ -151,6 +162,59 @@ function restoreSelectedSkin() {
     if (selectedSkin == null) return;
     if (ClientPrefs.data.currentSkin == null) ClientPrefs.data.currentSkin = selectedSkin;
     selectedSkin = null;
+}
+
+function restoreOnlineSinger(primary, id, role, bank) {
+    if (primary == null || id == null || !StringTools.startsWith(id, "animania-")) return;
+
+    var skins = [];
+    for (sid in game.characters.keys()) {
+        var singer = game.characters.get(sid);
+        if (singer.isPlayer != primary.isPlayer || !singer.isSkin) continue;
+        var key = id + "__" + sid;
+        if (bank.get(key) == singer) bank.remove(key);
+        skins.push(singer);
+        // The native character swap keeps the session's singer, lane and icon linked.
+        singer.isSkin = false;
+    }
+    if (skins.length == 0) return;
+
+    if (skins.indexOf(bank.get(id)) >= 0) bank.remove(id);
+    game.triggerEvent("Change Character", role, id, 0);
+    for (singer in skins) singer.isSkin = true;
+}
+
+function restoreOnlineCast() {
+    restoreOnlineSinger(game.boyfriend, PlayState.SONG.player1, "0", game.boyfriendMap);
+    restoreOnlineSinger(game.dad, PlayState.SONG.player2, "1", game.dadMap);
+    var gfId = PlayState.SONG.gfVersion;
+    if (game.gf != null && gfId != null && StringTools.startsWith(gfId, "animania-")
+        && game.gf.curCharacter != gfId) game.triggerEvent("Change Character", "2", gfId, 0);
+}
+
+function noteSinger(tag, bfSide) {
+    if (tag != null && StringTools.startsWith(tag, "characters["))
+        return game.characters.get(tag.substring(11, tag.length - 1));
+    return bfSide ? game.boyfriend : game.dad;
+}
+
+function playChartNoteAnimation(tag, bfSide, kind) {
+    var actor = noteSinger(tag, bfSide);
+    if (actor == null) return;
+
+    if (kind == "Animania Parents Miss") {
+        if (actor.idleSuffix != "-angry") setStageIdle(actor, "-angry");
+        return;
+    }
+
+    var pose = kind == "Animania Erect Up" ? "erect up" : (bfSide ? "hey" : "laugh");
+    // The Online engine may also deliver the callback through the remote note message.
+    if (onlineMatch && actor != game.self) {
+        if (lastRemotePose != null && lastRemotePose.actor == actor && lastRemotePose.animation == pose
+            && lastRemotePose.time == Conductor.songPosition) return;
+        lastRemotePose = { actor: actor, animation: pose, time: Conductor.songPosition };
+    }
+    playStageAnimation(actor, pose);
 }
 
 function setSceneBounds() {
@@ -177,21 +241,24 @@ function placeLetterboxBelowHud() {
     if (letterboxCamera != null) return;
     var top = game.getLuaObject("animaniaBarTop");
     var bottom = game.getLuaObject("animaniaBarBottom");
-    if (top == null || bottom == null) return;
+    if ((top == null || bottom == null) && track != "dad-battle-animania") return;
 
     letterboxCamera = new FlxCamera(0, 0, FlxG.width, FlxG.height, 1);
     letterboxCamera.bgColor = 0;
     FlxG.cameras.add(letterboxCamera, false);
     var hudDisplayIndex = FlxG.game.getChildIndex(game.camHUD.flashSprite);
     FlxG.game.setChildIndex(letterboxCamera.flashSprite, hudDisplayIndex);
-    top.cameras = [letterboxCamera];
-    bottom.cameras = [letterboxCamera];
+    if (top != null) top.cameras = [letterboxCamera];
+    if (bottom != null) bottom.cameras = [letterboxCamera];
 }
 
 function onCreatePost() {
     restoreSelectedSkin();
     track = Paths.formatToSongPath(PlayState.SONG.song);
     if (!StringTools.endsWith(track, "-animania")) return;
+
+    if (onlineMatch) restoreOnlineCast();
+    createGlobalCallback("animaniaPlayChartNote", playChartNoteAnimation);
 
     hard = Difficulty.getString(PlayState.storyDifficulty).toLowerCase() == "hard";
     christmasParents = track == "cocoa-animania" || track == "eggnog-animania";
@@ -214,6 +281,8 @@ function onCreatePost() {
     };
 
     if (track == "dad-battle-animania") {
+        dadStageArrows = !onlineMatch && !game.noModchart && PlayState.playsAsBF();
+        setStageIdle(game.boyfriend, "-angry");
         prepareDadBattleVideo();
         dadGlow = game.getLuaObject("animaniaHolyGlow");
         var iconFrames = Paths.getSparrowAtlas("icons/animania-beast-animated");
@@ -234,6 +303,19 @@ function onCreatePost() {
     }
 
     if (track == "fresh-animania") {
+        var gf = game.gf;
+        if (gf != null) {
+            var finishDance = function(animation) {
+                if (gf.getAnimationName() != animation) return;
+                switch (animation) {
+                    case "pre-dance": setStageIdle(gf, "-dance");
+                    case "end-dance": setStageIdle(gf, "");
+                    case "fresh solo": setStageIdle(gf, "-drop");
+                }
+            };
+            if (gf.isAnimateAtlas) gf.onAtlasAnimationComplete = finishDance;
+            else gf.animation.onFinish.add(finishDance);
+        }
         freshBlackout = makeSceneLayer(0xFFFFFFFF);
         freshBlackout.color = 0xFF000000;
         freshBlackout.alpha = 0;
@@ -245,6 +327,12 @@ function onCreatePost() {
             freshSfx.pitch = game.playbackRate;
             FlxG.sound.list.add(freshSfx);
         }
+    }
+
+    if (track == "phone-call-animania" && PlayState.curStage == "animania-phonecallstreet") {
+        game.dad.scrollFactor.set(0.9, 0.95);
+        game.addCharacterToList("animania-tadano-stand", 0);
+        game.addCharacterToList("animania-komi-stand", 1);
     }
 
     if (track == "winter-horrorland-animania" && hard) {
@@ -420,6 +508,11 @@ function setChristmasNotePose(note) {
     if (note.isSustainNote) note.noAnimation = true;
 }
 
+function setFreshNotePose(note) {
+    if (note.mustPress || note.gfNote || note.noAnimation) return;
+    if (note.animSuffix == "" || note.animSuffix == "-angry") note.animSuffix = game.dad.idleSuffix;
+}
+
 function applySpeed(note) {
     if (note == null) return;
     var desired = sideSpeed[note.mustPress ? 0 : 1];
@@ -468,25 +561,6 @@ function updateLockedHealth() {
     lockedHealthStrip.setPosition(startX, bar.bg.y + bar.barOffset.y);
 }
 
-function holdDadSongClock(position) {
-    if (dadClockHeld) return;
-    dadClockHeld = true;
-    dadHeldPosition = position;
-    game.paused = true;
-    FlxG.sound.music.pause();
-    game.vocals.pause();
-    game.opponentVocals.pause();
-    FlxG.sound.music.time = position;
-    Conductor.songPosition = position;
-}
-
-function releaseDadSongClock() {
-    if (!dadClockHeld) return;
-    dadClockHeld = false;
-    game.paused = false;
-    game.setSongTime(dadHeldPosition);
-}
-
 function setDadNotePose(note) {
     if (!note.mustPress || note.gfNote) return;
     if (game.boyfriend.idleSuffix == "-angry") {
@@ -531,7 +605,8 @@ function updateBeastIcon(elapsed) {
 }
 
 function configureDadStrums() {
-    if (game.noModchart || dadPlayerLanes.length > 0 || game.playerStrums.members.length < 4) return;
+    if (!dadStageArrows || dadPlayerLanes.length > 0 || game.playerStrums.members.length != 4
+        || game.opponentStrums.members.length != 4) return;
     for (i in 0...4) {
         var player = game.playerStrums.members[i];
         dadPlayerLanes.push({ x: player.x, y: player.y, scale: player.scale.x });
@@ -555,7 +630,7 @@ function updateDadStrums(elapsed) {
     var kick = Math.max(0, 1 - 12 * elapsed);
     dadArrowKickX *= kick;
     dadArrowKickY *= kick;
-    var postVideo = dadVideoFinished || (beat >= 284 && dadVideo == null);
+    var postVideo = beat >= 284;
     var pulse = postVideo ? Math.max(0, 1 - beat % 2) : 0;
     for (i in 0...4) {
         var opponent = game.opponentStrums.members[i];
@@ -567,8 +642,7 @@ function updateDadStrums(elapsed) {
         var player = game.playerStrums.members[i];
         var base = dadPlayerLanes[i];
         var reveal = FlxEase.quadOut(Math.min(1, Math.max(0, beat - 37 - 0.2 * i)));
-        if (dadVideo != null) reveal = 0;
-        else if (postVideo) reveal = 1;
+        if (postVideo) reveal = 1;
         else if (beat >= 223 && beat < 224) reveal = 1 - FlxEase.circOut(beat - 223);
         else if (beat >= 224 && !postVideo) reveal = 0;
         var outro = Math.min(1, Math.max(0, beat - 384));
@@ -674,31 +748,40 @@ function prepareDadBattleVideo() {
     game.videoCutscene = priorVideo;
     game.inCutscene = priorCutscene;
     game.canPause = priorPause;
-    if (clip != null) {
-        game.remove(clip, true);
-        dadPreparedVideo = clip;
-    }
+    if (clip == null) return;
+    game.remove(clip, true);
+    dadPreparedVideo = clip;
+    clip.visible = false;
+    clip.cameras = [letterboxCamera];
+    clip.videoSprite.bitmap.rate = game.playbackRate;
+    clip.videoSprite.bitmap.onFormatSetup.add(function() {
+        dadVideoReady = true;
+        // Let VLC decode the first frames before parking the video at the opening.
+        new FlxTimer().start(0.08, function(timer) {
+            if (dadPreparedVideo != clip) return;
+            clip.pause();
+            dadVideoWarmed = true;
+        });
+    });
+    clip.videoSprite.bitmap.onEncounteredError.add(function(error) {
+        if (dadPreparedVideo == clip) {
+            dadPreparedVideo = null;
+            clip.destroy();
+        } else if (dadVideo == clip) closeDadVideo();
+    });
 }
 
 function finishDadBattleVideo(clip) {
     if (dadVideo != clip) return;
     dadVideo = null;
-    game.videoCutscene = null;
-    dadVideoFinished = true;
-    if (FlxG.state != game || game.endingSong || game.isDead) return;
-    if (!GameClient.isConnected() && !dadClockHeld && Conductor.songPosition > dadResumeBefore)
-        holdDadSongClock(dadResumeBefore);
-    game.camGame.angle = 0;
+    if (game.videoCutscene == clip) game.videoCutscene = null;
     game.camGame.visible = dadCameraVisible;
-    game.camHUD.alpha = dadHudAlpha;
-    game.inCutscene = false;
-    game.canPause = true;
-    releaseDadSongClock();
-    updateDadStrums(0);
-    game.boyfriend.idleSuffix = "";
+}
+
+function startDadReprise() {
+    setStageIdle(game.boyfriend, "");
     for (note in game.notes.members) if (note != null) setDadNotePose(note);
-    game.dad.idleSuffix = "-alt";
-    game.boyfriend.dance();
+    setStageIdle(game.dad, "-alt");
     fadeStageProp("animaniaRedOverlay", 0, 8);
     fadeStageProp("animaniaHolyGlow", 0.6, 3);
     new FlxTimer().start(20.75, function(timer) {
@@ -707,69 +790,44 @@ function finishDadBattleVideo(clip) {
     changeChroma(0, 8, FlxEase.sineInOut);
 }
 
-function abortDadBattleVideo(clip) {
-    if (dadVideo != clip) return;
+function closeDadVideo() {
+    var clip = dadVideo;
+    if (clip == null) return;
     finishDadBattleVideo(clip);
     clip.finishCallback = null;
     clip.destroy();
 }
 
 function showDadBattleVideo(time) {
-    if (dadVideo != null || dadVideoFinished) return;
+    if (dadVideoCue >= 0) return;
+    dadVideoCue = time;
+    dadRepriseAt = time + dadVideoDuration;
     var clip = dadPreparedVideo;
-    if (clip == null) {
-        dadVideoFinished = true;
-        return;
-    }
+    if (clip == null || Conductor.songPosition >= dadRepriseAt) return;
     dadPreparedVideo = null;
     dadVideo = clip;
-    var clipEnd = time + 20633.333;
-    dadResumeBefore = clipEnd;
-    for (note in game.unspawnNotes) {
-        if (note != null && !note.isSustainNote && !note.ignoreNote && PlayState.isPlayerNote(note)
-            && note.strumTime > time + 1000) {
-            dadResumeBefore = Math.max(time, Math.min(clipEnd, note.strumTime - 650 * game.playbackRate));
-            break;
-        }
-    }
-    dadHudAlpha = game.camHUD.alpha;
     dadCameraVisible = game.camGame.visible;
     game.camGame.angle = 0;
-    game.camHUD.alpha = 0;
-    game.inCutscene = true;
-    game.canPause = false;
-    game.isPlayNoteNear = false;
-    if (!GameClient.isConnected()) holdDadSongClock(time);
+    // Video, notes and the reprise follow the music clock independently of decoder callbacks.
     game.videoCutscene = clip;
     game.add(clip);
     clip.finishCallback = function() { finishDadBattleVideo(clip); };
-    clip.videoSprite.bitmap.rate = game.playbackRate;
-    var frameReady = clip.videoSprite.frameWidth > 0;
-    var mediaPlaying = false;
-    var startSoundtrack = function() {
-        if (dadVideo != clip || dadVideoStarted || !frameReady || !mediaPlaying) return;
-        dadVideoStarted = true;
+    if (dadVideoWarmed) clip.resume();
+}
+
+function updateDadBattleVideo() {
+    if (dadRepriseAt < 0) return;
+    var position = Conductor.songPosition;
+    if (position >= dadRepriseAt) {
+        closeDadVideo();
+        dadRepriseAt = -1;
+        startDadReprise();
+    } else if (dadVideo != null && dadVideoReady && !dadVideo.visible) {
+        var elapsed = Math.max(0, position - dadVideoCue);
+        if (elapsed > 200) dadVideo.videoSprite.bitmap.position = elapsed / dadVideoDuration;
+        dadVideo.visible = true;
         game.camGame.visible = false;
-        if (dadClockHeld && Conductor.songPosition < dadResumeBefore) releaseDadSongClock();
-    };
-    clip.videoSprite.bitmap.onFormatSetup.add(function() {
-        frameReady = true;
-        startSoundtrack();
-    });
-    clip.videoSprite.bitmap.onPlaying.add(function() {
-        mediaPlaying = true;
-        startSoundtrack();
-    });
-    clip.videoSprite.bitmap.onEncounteredError.add(function(error) {
-        abortDadBattleVideo(clip);
-    });
-    new FlxTimer().start(3, function(timer) {
-        if (!dadVideoStarted) abortDadBattleVideo(clip);
-    });
-    new FlxTimer().start(5 + 20.633 / Math.max(0.25, game.playbackRate), function(timer) {
-        abortDadBattleVideo(clip);
-    });
-    clip.play();
+    }
 }
 
 
@@ -921,30 +979,36 @@ function easeByName(name) {
 function onEvent(name, command, data, time) {
     if (name == "Play Animation" && data == "dad") {
         if (christmasParents && (command == "singRIGHTmiss" || command == "skibidi")) {
-            game.dad.idleSuffix = command == "singRIGHTmiss" ? "-angry" : "";
-            game.dad.recalculateDanceIdle();
-            if (command == "skibidi") {
-                game.dad.specialAnim = false;
-                game.dad.dance();
-            }
+            if (command == "skibidi") setStageIdle(game.dad, "");
+            else game.dad.idleSuffix = "-angry";
         } else if (track == "winter-horrorland-animania" && command == "switch") {
-            game.dad.idleSuffix = game.dad.idleSuffix == "-alt" ? "" : "-alt";
-            game.dad.specialAnim = false;
-            game.dad.recalculateDanceIdle();
-            game.dad.dance();
+            setStageIdle(game.dad, game.dad.idleSuffix == "-alt" ? "" : "-alt");
+        } else if (track == "fresh-animania" && (command == "angy" || command == "imok")) {
+            setStageIdle(game.dad, command == "angy" ? "-angry" : "");
+            for (note in game.notes.members) if (note != null) setFreshNotePose(note);
         }
     }
+    if (track == "fresh-animania" && name == "Play Animation" && command == "stop drop dance"
+        && data == "girlfriend" && game.gf != null) setStageIdle(game.gf, "");
+
     if (name != "Animania Scene") return;
     var args = data.split("|");
     switch (command) {
         case "chroma":
             changeChroma(Std.parseFloat(args[0]), Std.parseFloat(args[1]), easeByName(args[2]));
         case "strum speed":
-            changeSpeed(args[0] == "player" ? 0 : 1, Std.parseFloat(args[1]), Std.parseFloat(args[2]));
+            if (!(onlineMatch && track == "dad-battle-animania"))
+                changeSpeed(args[0] == "player" ? 0 : 1, Std.parseFloat(args[1]), Std.parseFloat(args[2]));
         case "dadbattle video":
             showDadBattleVideo(time);
         case "solo":
             if (track == "fresh-animania") placeFreshSoloHud();
+            else if (onlineMatch && track == "dad-battle-animania") {
+                for (part in ["Top", "Bottom", "Stripe1", "Stripe2", "Stripe3", "Banner"]) {
+                    var overlay = game.getLuaObject("animaniaSolo" + part);
+                    if (overlay != null) overlay.cameras = [letterboxCamera];
+                }
+            }
         case "bars":
             placeLetterboxBelowHud();
         case "phone stand":
@@ -957,6 +1021,7 @@ function onEvent(name, command, data, time) {
 }
 
 function onSongStart() {
+    if (dadPreparedVideo != null) dadPreparedVideo.play();
     if (freshSfx != null) freshSfx.play();
     for (ambient in dadAmbience) ambient.play(false, FlxG.random.float(0, ambient.length));
 }
@@ -977,9 +1042,10 @@ function onResume() {
 function onSpawnNote(note) {
     if (customSpeed) applySpeed(note);
     if (christmasParents) setChristmasNotePose(note);
+    if (track == "fresh-animania") setFreshNotePose(note);
     if (track != "dad-battle-animania") return;
     setDadNotePose(note);
-    if (note.mustPress || game.noModchart) return;
+    if (!dadStageArrows || note.mustPress) return;
     if (!PlayState.isPlayerNote(note)) {
         // Keep the hit timing and receptor flash without drawing the opponent's incoming notes.
         note.visible = false;
@@ -1010,10 +1076,7 @@ function onUpdatePost(elapsed) {
         if (game.camGame.zoom < sceneMinZoom) game.camGame.zoom = sceneMinZoom;
         game.camGame.updateScroll();
     }
-    if (dadVideo != null && !dadClockHeld && Conductor.songPosition >= dadResumeBefore) {
-        if (GameClient.isConnected()) abortDadBattleVideo(dadVideo);
-        else holdDadSongClock(dadResumeBefore);
-    }
+    if (track == "dad-battle-animania") updateDadBattleVideo();
     if (game.camGame.zoom != sceneLayerZoom) {
         sceneLayerZoom = game.camGame.zoom;
         if (dadGlow != null) fitSceneLayer(dadGlow);
@@ -1048,7 +1111,7 @@ function onUpdatePost(elapsed) {
     for (note in game.notes.members) {
         if (note == null || !note.alive) continue;
         if (customSpeed) applySpeed(note);
-        if (!game.noModchart && track == "dad-battle-animania" && note.mustPress
+        if (dadStageArrows && note.mustPress
             && (hard || game.boyfriend.idleSuffix == "")) {
             var away = Math.max(0, (note.strumTime - Conductor.songPosition) / Conductor.crochet);
             note.x += Math.min(1, away) * 12 * Math.sin(away * 2.1 + note.noteData * 0.4);
@@ -1057,7 +1120,8 @@ function onUpdatePost(elapsed) {
             var travel = Math.max(0, (note.strumTime - Conductor.songPosition) / Conductor.crochet);
             note.x += soloLaneMotion * Math.min(1, travel) * 26 * Math.sin(travel * 2.2 + note.noteData * 0.3);
         }
-        if (note.noteType == "Animania Solo" && note.mustPress && !note.wasGoodHit) {
+        if (note.noteType == "Animania Solo" && note.mustPress && !note.wasGoodHit
+            && !(onlineMatch && track == "dad-battle-animania")) {
             var fade = Math.max(0, 1 - (note.strumTime - Conductor.songPosition) / 500);
             note.alpha *= Math.min(1, Math.max(0, fade * 3 - 0.25));
         }
@@ -1065,18 +1129,24 @@ function onUpdatePost(elapsed) {
 }
 
 function goodNoteHit(note, character) {
-    if (note != null && note.noteType == "Animania Solo" && !note.isSustainNote && PlayState.isPlayerNote(note)) {
+    if (note != null && note.noteType == "Animania Solo" && !note.isSustainNote && note.wasGoodHit
+        && PlayState.isPlayerNote(note) && (!onlineMatch || noteSinger(character, true) == game.self)) {
         game.songScore += 800;
+        if (onlineMatch) GameClient.send("addScore", 800);
     }
 }
 
 function opponentNoteHit(note, character) {
     if (note == null || game.inCutscene) return;
-    if (christmasParents && note.isSustainNote && !note.gfNote) {
+    if (christmasParents && !note.mustPress && note.isSustainNote && !note.gfNote) {
+        var singer = noteSinger(character, false);
         var pose = ["singLEFT", "singDOWN", "singUP", "singRIGHT"][note.noteData] + note.animSuffix;
-        var playing = game.dad.getAnimationName();
-        if (playing == pose || playing == pose + "-loop") game.dad.holdTimer = 0;
+        if (singer != null) {
+            var playing = singer.getAnimationName();
+            if (playing == pose || playing == pose + "-loop") singer.holdTimer = 0;
+        }
     }
+    if (onlineMatch) return;
     if (track == "dad-battle-animania" && !ClientPrefs.data.lowQuality) {
         if (game.health > 0.1) {
             var loss = note.isSustainNote ? 0.075 * FlxG.elapsed : 0.0125;
@@ -1124,6 +1194,7 @@ function onBeatHit() {
 
 function onDestroy() {
     restoreSelectedSkin();
+    if (dadVideo != null) dadVideo.finishCallback = null;
     if (dadPreparedVideo != null) {
         dadPreparedVideo.destroy();
         dadPreparedVideo = null;
